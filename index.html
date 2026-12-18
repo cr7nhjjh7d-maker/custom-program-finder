@@ -451,6 +451,12 @@ html[data-theme="dark"] .toast button{border-color:rgba(0,0,0,.3)}
   *{animation:none !important;transition:none !important}
 }
 
+/* ---------- 익명 의견 폼 (2026-12-18) ---------- */
+.feedback{display:flex;flex-direction:column;align-items:center;gap:6px;margin:18px 2px 10px;text-align:center}
+.feedback .btn-feedback{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line,#DDD);background:var(--card,#FFFCF4);color:var(--ink,#111);font:inherit;font-size:13.5px;font-weight:800;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.feedback .btn-feedback:active{transform:scale(.98)}
+.feedback-note{margin:0;font-size:11.5px;color:var(--muted,#7B7263);line-height:1.55}
+
 </style>
 <!--PU-HEAD-->
 <style id="pu-css">
@@ -472,6 +478,19 @@ html[data-pu-theme="light"]{
   --pu-barline:rgba(15,23,35,.10);
   --pu-chip:#FBFCFE;
   --pu-shadow:0 -18px 48px -18px rgba(15,23,35,.28);
+}
+html[data-pu-theme="sepia"]{
+  --pu-surface:#FBF3DF;
+  --pu-surface2:#EFE2C4;
+  --pu-ink:#33261A;
+  --pu-ink2:#5B4932;
+  --pu-muted:#7C6A50;
+  --pu-line:rgba(60,40,15,.16);
+  --pu-line2:rgba(60,40,15,.28);
+  --pu-bar:rgba(251,243,223,.94);
+  --pu-barline:rgba(60,40,15,.12);
+  --pu-chip:#F6ECD2;
+  --pu-shadow:0 -18px 48px -18px rgba(60,40,15,.28);
 }
 html[data-pu-theme="dark"], html[data-pu]:not([data-pu-theme]){
   --pu-surface:#171C26;
@@ -1021,6 +1040,11 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       </div>
     </section>
   </main>
+
+  <div class="feedback" id="feedbackBox">
+    <a class="btn-feedback" id="btnFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSe6jRN6rO9b2Fv959vOl62HEOhTYliH7GrOvXgJOG29vbiH-g/viewform" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-ta="feedback.aria"><span aria-hidden="true">💬</span><span data-t="feedback.btn">의견 보내기</span></a>
+    <p class="feedback-note" data-t="feedback.note">익명 Google 폼 · 로그인·이메일 수집 없음</p>
+  </div>
 </div>
 
 <!-- 프로그램 상세 시트 -->
@@ -1243,6 +1267,7 @@ var TAGLEX = {
 var I18N = {};
 /* 픽핏 — 한국어 */
 I18N.ko = {
+  feedback: { btn: '의견 보내기', note: '익명 Google 폼 · 로그인·이메일 수집 없음', aria: '익명 Google 폼으로 의견 보내기(새 탭에서 열립니다)' },
   app: '픽핏', sub: '니즈 → TOP 3',
   nav: { start: '진단', result: '결과', catalog: '목록', saved: '보관' },
   ax: { time: '시간 절약', money: '비용·수익', learn: '학습', privacy: '보안·프라이버시', fun: '재미·몰입', mobile: '모바일 즉시성' },
@@ -1316,7 +1341,7 @@ I18N.ko = {
     rows: { level: '난이도', day: '하루 분', device: '기기', setup: '준비' }
   },
   next: { h2: '아깝게 밀린 후보', note: '조건이 조금만 달라지면 위로 올라옵니다.' },
-  act: { again: '조건 바꿔 다시', saveRun: '이 결과 보관', askAI: 'AI에게 더 묻기', askAICopied: '요약을 복사했어요. 피클에게 붙여 넣어 보세요.' },
+  act: { again: '조건 바꿔 다시', saveRun: '이 결과 보관', askAI: 'AI에게 더 묻기', askAICopied: '요약을 복사했어요. 평소 쓰는 AI 대화창에 붙여 넣어 보세요.' },
   catalog: {
     h2: '프로그램 목록',
     lede: '34개를 전부 펼쳐 봅니다. 끌리는 게 있으면 ☆로 담아 두세요.',
@@ -1412,6 +1437,7 @@ I18N.ko = {
 
 /* 픽핏 — English */
 I18N.en = {
+  feedback: { btn: 'Send feedback', note: 'Anonymous Google Form · no login or email collected', aria: 'Send feedback through an anonymous Google Form (opens in a new tab)' },
   app: 'PickFit', sub: 'NEEDS → TOP 3',
   nav: { start: 'Check', result: 'Picks', catalog: 'Catalog', saved: 'Saved' },
   ax: { time: 'Time saved', money: 'Cost & income', learn: 'Learning', privacy: 'Privacy & security', fun: 'Fun & focus', mobile: 'Mobile-first' },
@@ -1485,7 +1511,7 @@ I18N.en = {
     rows: { level: 'Level', day: 'Minutes a day', device: 'Device', setup: 'Setup' }
   },
   next: { h2: 'Just missed the cut', note: 'A small change in conditions moves them up.' },
-  act: { again: 'Change conditions', saveRun: 'Keep this result', askAI: 'Ask AI for more', askAICopied: 'Summary copied — paste it to Pickle.' },
+  act: { again: 'Change conditions', saveRun: 'Keep this result', askAI: 'Ask AI for more', askAICopied: 'Summary copied — paste it into your AI chat.' },
   catalog: {
     h2: 'Program catalog',
     lede: 'All 34, laid out. Star anything worth keeping.',
@@ -1581,6 +1607,7 @@ I18N.en = {
 
 /* 픽핏 — 日本語 */
 I18N.ja = {
+  feedback: { btn: 'ご意見を送る', note: '匿名の Google フォーム · ログイン・メール収集なし', aria: '匿名の Google フォームでご意見を送る（新しいタブで開きます）' },
   app: 'PickFit', sub: 'ニーズ → TOP 3',
   nav: { start: '診断', result: '結果', catalog: '一覧', saved: '保存' },
   ax: { time: '時短', money: '費用・収入', learn: '学習', privacy: '保護・プライバシー', fun: '楽しさ・集中', mobile: 'スマホ完結' },
@@ -1654,7 +1681,7 @@ I18N.ja = {
     rows: { level: '難易度', day: '1日の分数', device: '端末', setup: '準備' }
   },
   next: { h2: '惜しくも外れた候補', note: '条件が少し変わるだけで上に来ます。' },
-  act: { again: '条件を変えてやり直す', saveRun: 'この結果を保存', askAI: 'AIにもっと聞く', askAICopied: '要約をコピーしました。Pickleに貼り付けてください。' },
+  act: { again: '条件を変えてやり直す', saveRun: 'この結果を保存', askAI: 'AIにもっと聞く', askAICopied: '要約をコピーしました。普段使うAIチャットに貼り付けてください。' },
   catalog: {
     h2: 'プログラム一覧',
     lede: '34個をすべて並べています。気になるものは☆で残せます。',
@@ -1750,6 +1777,7 @@ I18N.ja = {
 
 /* 픽핏 — 中文 */
 I18N.zh = {
+  feedback: { btn: '发送意见', note: '匿名 Google 表单 · 不收集登录信息或邮箱', aria: '通过匿名 Google 表单发送意见（在新标签页打开）' },
   app: 'PickFit', sub: '需求 → TOP 3',
   nav: { start: '诊断', result: '结果', catalog: '清单', saved: '收藏' },
   ax: { time: '省时', money: '花费·收益', learn: '学习', privacy: '安全·隐私', fun: '趣味·专注', mobile: '手机即用' },
@@ -1823,7 +1851,7 @@ I18N.zh = {
     rows: { level: '难度', day: '每天分钟', device: '设备', setup: '准备' }
   },
   next: { h2: '差一点落选的候选', note: '条件稍变就会往上走。' },
-  act: { again: '换个条件再来', saveRun: '保存这个结果', askAI: '再问问 AI', askAICopied: '摘要已复制，粘贴给 Pickle 就行。' },
+  act: { again: '换个条件再来', saveRun: '保存这个结果', askAI: '再问问 AI', askAICopied: '摘要已复制，粘贴到常用的 AI 对话窗口即可。' },
   catalog: {
     h2: '程序清单',
     lede: '34 个全部摊开。看着顺眼的按 ☆ 留下。',
@@ -3106,22 +3134,22 @@ window.PU_CFG={"app": "cpf", "asOf": "2026-12-17", "hide": [], "note": {"ko": "�
   /* ---------- 문구 ---------- */
   var TX = {
     ko: { bar: '화면 설정', barShort: '설정', title: '화면 설정', close: '닫기', top: '맨 위로', list: '목록', copied: '복사했어요', copyHint: '이 기기에서는 자동 복사가 막혀 있어요. 아래 글자를 길게 눌러 복사해 주세요.', copySel: '전체 선택', copyTitle: '복사할 내용',
-      theme: '테마', light: '라이트', dark: '다크',
+      theme: '테마', light: '라이트', dark: '다크', sep: '세피아',
       font: '글자 크기', fsm: '작게', fmd: '보통', flg: '크게',
       dens: '화면 여백', dt: '촘촘', dn: '보통', dl: '여유',
       lang: '언어', note: '설정은 이 기기에 저장되어 다음에도 그대로 적용됩니다.' },
     en: { bar: 'Display', barShort: 'Display', title: 'Display settings', close: 'Close', top: 'Back to top', list: 'List', copied: 'Copied', copyHint: 'Automatic copy is blocked on this device. Press and hold the text below to copy it.', copySel: 'Select all', copyTitle: 'Text to copy',
-      theme: 'Theme', light: 'Light', dark: 'Dark',
+      theme: 'Theme', light: 'Light', dark: 'Dark', sep: 'Sepia',
       font: 'Text size', fsm: 'Small', fmd: 'Default', flg: 'Large',
       dens: 'Spacing', dt: 'Tight', dn: 'Default', dl: 'Roomy',
       lang: 'Language', note: 'Saved on this device and applied next time too.' },
     ja: { bar: '画面設定', barShort: '設定', title: '画面設定', close: '閉じる', top: 'ページ上部へ', list: '一覧', copied: 'コピーしました', copyHint: 'この端末では自動コピーが使えません。下の文字を長押ししてコピーしてください。', copySel: 'すべて選択', copyTitle: 'コピーする内容',
-      theme: 'テーマ', light: 'ライト', dark: 'ダーク',
+      theme: 'テーマ', light: 'ライト', dark: 'ダーク', sep: 'セピア',
       font: '文字サイズ', fsm: '小', fmd: '標準', flg: '大',
       dens: '余白', dt: '詰める', dn: '標準', dl: 'ゆったり',
       lang: '言語', note: '設定はこの端末に保存され、次回も適用されます。' },
     zh: { bar: '屏幕设置', barShort: '设置', title: '屏幕设置', close: '关闭', top: '回到顶部', list: '列表', copied: '已复制', copyHint: '此设备无法自动复制，请长按下方文字复制。', copySel: '全选', copyTitle: '要复制的内容',
-      theme: '主题', light: '浅色', dark: '深色',
+      theme: '主题', light: '浅色', dark: '深色', sep: '复古米色',
       font: '字号', fsm: '小', fmd: '标准', flg: '大',
       dens: '行距', dt: '紧凑', dn: '标准', dl: '宽松',
       lang: '语言', note: '设置保存在本机，下次打开同样适用。' }
@@ -3417,7 +3445,9 @@ window.PU_CFG={"app": "cpf", "asOf": "2026-12-17", "hide": [], "note": {"ko": "�
     hd.appendChild(ttl); hd.appendChild(x);
     var body = el('div', 'pu-body'); body.id = 'puBody';
 
-    body.appendChild(group('theme', [['light', 'light'], ['dark', 'dark']], 'theme', false));
+    var themeItems = [['light', 'light'], ['dark', 'dark']];
+    if (CFG.sepia) themeItems.push(['sepia', 'sep']);
+    body.appendChild(group('theme', themeItems, 'theme', false));
     body.appendChild(group('font', [['sm', 'fsm'], ['md', 'fmd'], ['lg', 'flg']], 'font', true));
     body.appendChild(group('dens', [['tight', 'dt'], ['normal', 'dn'], ['loose', 'dl']], 'dens', false));
     if (LANGS.length > 1) {
@@ -3513,7 +3543,8 @@ window.PU_CFG={"app": "cpf", "asOf": "2026-12-17", "hide": [], "note": {"ko": "�
   }
 
   function syncThemeAttr() {
-    var t = themeNow() === 'dark' ? 'dark' : 'light';
+    var raw = themeNow();
+    var t = raw === 'dark' ? 'dark' : (raw === 'sepia' && CFG.sepia ? 'sepia' : 'light');
     D.documentElement.setAttribute('data-pu-theme', t);
     return t;
   }
@@ -3536,7 +3567,7 @@ window.PU_CFG={"app": "cpf", "asOf": "2026-12-17", "hide": [], "note": {"ko": "�
     var hDens = D.getElementById('puH_dens'); if (hDens) hDens.textContent = t('dens');
     var hLang = D.getElementById('puLangH'); if (hLang) hLang.textContent = t('lang');
     var note = D.getElementById('puNote'); if (note) note.textContent = t('note');
-    var k = { theme: ['light', 'dark'], font: ['fsm', 'fmd', 'flg'], dens: ['dt', 'dn', 'dl'] };
+    var k = { theme: CFG.sepia ? ['light', 'dark', 'sep'] : ['light', 'dark'], font: ['fsm', 'fmd', 'flg'], dens: ['dt', 'dn', 'dl'] };
     for (var g in k) {
       var seg = D.getElementById('puSeg_' + g);
       if (!seg) continue;
