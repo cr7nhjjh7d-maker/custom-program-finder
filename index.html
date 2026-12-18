@@ -15,19 +15,19 @@
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PickFit">
-<meta property="og:title" content="픽핏 — 나에게 맞는 프로그램 TOP 3">
-<meta property="og:description" content="고민 한 줄을 니즈 6축(시간·비용·학습·보안·재미·모바일)으로 분석해 프로그램 34개 중 딱 셋을 추립니다. 왜 그 셋인지 근거와 비교표까지. 100% 기기 안에서 계산하고 입력은 서버로 보내지 않습니다.">
+<meta property="og:title" content="픽핏 — 나에게 맞는 프로그램·스토어 앱 TOP 3">
+<meta property="og:description" content="고민 한 줄을 니즈 6축(시간·비용·학습·보안·재미·모바일)으로 분석해 프로그램 34개와 스토어 인기 앱 36종 중 딱 셋을 추립니다. 왜 그 셋인지 근거와 비교표, App Store·Google Play 바로가기까지. 100% 기기 안에서 계산하고 입력은 서버로 보내지 않습니다.">
 <meta property="og:url" content="https://cr7nhjjh7d-maker.github.io/custom-program-finder/">
 <meta property="og:image" content="https://cr7nhjjh7d-maker.github.io/custom-program-finder/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="픽핏 — 나에게 맞는 프로그램 TOP 3">
-<meta name="twitter:description" content="니즈 6축으로 재서 프로그램 34개 중 셋만. 근거·비교표 포함, 전부 기기 안에서.">
+<meta name="twitter:title" content="픽핏 — 나에게 맞는 프로그램·스토어 앱 TOP 3">
+<meta name="twitter:description" content="니즈 6축으로 재서 프로그램 34개·스토어 앱 36종 중 셋만. 근거·비교표·스토어 링크 포함, 전부 기기 안에서.">
 <meta name="twitter:image" content="https://cr7nhjjh7d-maker.github.io/custom-program-finder/og-image.png">
 
-<meta name="description" content="고민 한 줄을 니즈 6축으로 분석해 프로그램 34개 중 딱 셋을 추려 주는 추천기. 100% 기기 안에서 계산하며 입력은 서버로 가지 않습니다.">
+<meta name="description" content="고민 한 줄을 니즈 6축으로 분석해 프로그램 34개와 스토어 인기 앱 36종 중 딱 셋을 추려 주는 추천기. 100% 기기 안에서 계산하며 입력은 서버로 가지 않습니다.">
 <style>
 /* ============================================================
    픽핏 — 화면
@@ -82,6 +82,22 @@ body{
   -webkit-tap-highlight-color:transparent;
   overflow-x:hidden;
 }
+html[data-theme="sepia"]{
+  --paper:#EDE1C3;
+  --card:#FBF4DF;
+  --ink:#332613;
+  --ink2:#4F3F25;
+  --muted:#6C5838;
+  --line:rgba(60,40,15,.18);
+  --line2:rgba(60,40,15,.34);
+  --accent:#1F3BA8;
+  --accent-2:#4558CE;
+  --accent-soft:#DCE3F6;
+  --amber:#8B4F06;
+  --amber-soft:#F3E1BC;
+  --danger:#A62D1C;
+}
+html[data-theme="sepia"] body{background-image:repeating-linear-gradient(0deg,rgba(60,40,15,.035) 0 1px,transparent 1px 26px)}
 html[data-theme="dark"] body{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 26px)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -103,12 +119,14 @@ html[data-wide] .wrap{max-width:760px}
 .brand-mark{color:var(--accent);font-size:15px;line-height:1}
 .brand-name{font-family:var(--f-disp);font-weight:700;font-size:17px;letter-spacing:.2em}
 .brand-sub{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-left:auto;white-space:nowrap}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
 .tab{
   position:relative;min-height:44px;border:0;background:transparent;
-  font-family:var(--f-disp);font-size:16px;font-weight:600;letter-spacing:.02em;
-  color:var(--muted);padding:0 0 8px;
+  font-family:var(--f-disp);font-size:15px;font-weight:600;letter-spacing:.02em;
+  color:var(--muted);padding:0 0 8px;white-space:nowrap;
 }
+.tab-store span[aria-hidden]{font-size:12px}
+.tab-store{padding-left:1px;padding-right:1px}
 .tab.is-on{color:var(--ink)}
 .tab.is-on::after{content:'';position:absolute;left:14%;right:14%;bottom:-1px;height:2px;background:var(--accent)}
 .tab:active{opacity:.6}
@@ -331,11 +349,11 @@ table.cmp td.win::after{content:' ●';font-size:8px;vertical-align:middle}
 .countrow .linkbtn{white-space:nowrap;color:var(--accent);text-decoration-color:var(--accent)}
 .cta-wrap{margin:0 0 20px}
 .searchrow{margin:16px 0 10px}
-#catSearch{
+#catSearch,#stSearch{
   width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line2);border-radius:5px;
   background:var(--card);font-size:14px;outline:none;
 }
-#catSearch:focus{border-color:var(--accent)}
+#catSearch:focus,#stSearch:focus{border-color:var(--accent)}
 .chiprow{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;min-width:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .chiprow::-webkit-scrollbar{display:none}
 .chiprow .chip{flex:0 0 auto;white-space:nowrap;border-radius:999px;font-size:12px;min-height:44px}
@@ -434,6 +452,49 @@ html[data-theme="dark"] .toast{background:#F3ECDC;color:#14120E}
   background:transparent;color:inherit;font-size:12px;font-weight:700;white-space:nowrap;
 }
 html[data-theme="dark"] .toast button{border-color:rgba(0,0,0,.3)}
+
+/* ---------- 음성 · 명령 바 (2026-12-19) ---------- */
+.voicebar{padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.vrow{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:6px;align-items:center}
+.vmic{width:46px;height:46px;min-height:44px;border:1px solid var(--line2);border-radius:8px;background:var(--card);font-size:18px;display:grid;place-items:center;padding:0;color:var(--ink)}
+.vmic.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.vmic.is-fallback{opacity:.8}
+#cmdIn{width:100%;min-width:0;min-height:46px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--card);font-size:13px;outline:none}
+#cmdIn:focus{border-color:var(--accent)}
+.vgo{min-height:46px;padding:0 14px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-family:var(--f-disp);font-weight:700;font-size:15px;letter-spacing:.04em;white-space:nowrap}
+html[data-theme="dark"] .vgo,html[data-theme="dark"] .vmic.is-on{color:#0B0E24}
+.vgo:active,.vmic:active{transform:scale(.97)}
+.vchips{margin-top:6px;padding-bottom:0}
+.vchips .chip{min-height:44px;font-size:11.5px;padding:4px 11px;background:var(--card)}
+.vnote{margin:6px 0 0;font-size:11px;line-height:1.5;color:var(--muted)}
+
+/* ---------- 5. 📱 스토어 인기 앱 추천 모드 (2026-12-19) ---------- */
+.asof{font-family:var(--f-mono);font-size:10.5px;line-height:1.55;letter-spacing:.01em;color:var(--muted);margin:0 0 10px;padding:8px 10px;border:1px dashed var(--line2);border-radius:4px;background:var(--card)}
+.stlink{margin:0 0 12px}
+.stlink-in{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:5px;background:var(--card);padding:8px 11px;font-size:12px;line-height:1.5;color:var(--ink2)}
+.stlink-code{font-family:var(--f-mono);font-size:11px;color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+.stlink .linkbtn{color:var(--accent);text-decoration-color:var(--accent)}
+.stfilter{display:grid;gap:10px;margin:0 0 4px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line);padding:12px 0}
+.stf{min-width:0}
+.stf-t{font-size:12.5px;font-weight:700;margin:0 0 2px}
+.stf .chiprow{padding-bottom:0}
+.stf .chip.is-on{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:700}
+.stf .hint{margin:2px 0 0}
+.st-note{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.stbadges{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.badge{display:inline-flex;align-items:center;min-height:24px;padding:1px 8px;border-radius:999px;border:1px solid var(--line2);font-size:10.5px;line-height:1.3;color:var(--ink2);background:var(--card);white-space:nowrap}
+.badge.free{border-color:var(--accent);color:var(--accent)}
+.badge.warn{border-color:var(--amber);color:var(--amber);background:var(--amber-soft)}
+.proscons{display:grid;gap:6px;margin:0 0 10px}
+.pc{font-size:12px;line-height:1.5;color:var(--ink2);display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px;align-items:start}
+.pc b{font-size:10px;line-height:1.7;font-family:var(--f-mono);letter-spacing:.02em;font-weight:700;white-space:nowrap}
+.pc span{min-width:0}
+.pc.pro b{color:var(--accent)}
+.pc.con b{color:var(--amber)}
+.st-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.st-links .sbtn{font-weight:600}
+.strow-badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.strow-badges .badge{min-height:20px;font-size:10px;padding:0 6px}
 
 /* ── 넓은 화면 ── */
 @media (min-width:700px){
@@ -868,8 +929,21 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       <button type="button" class="tab" role="tab" aria-selected="false" data-tab="result" data-t="nav.result">결과</button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-tab="catalog" data-t="nav.catalog">목록</button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-tab="saved" data-t="nav.saved">보관</button>
+      <button type="button" class="tab tab-store" role="tab" aria-selected="false" data-tab="store"><span aria-hidden="true">📱</span> <span data-t="nav.store">스토어</span></button>
     </nav>
   </header>
+
+  <!-- 음성 · 명령 입력 (미지원 브라우저에서는 입력·받아쓰기로 자동 폴백) -->
+  <div class="voicebar" id="voiceBar" aria-label="음성·명령 실행" data-ta="voice.barLabel">
+    <div class="vrow">
+      <button type="button" class="vmic" id="btnMic" aria-pressed="false"><span aria-hidden="true">🎤</span></button>
+      <input type="text" id="cmdIn" maxlength="120" autocomplete="off" enterkeyhint="go" placeholder="" data-tp="voice.ph" data-ta="voice.ph">
+      <button type="button" class="vgo" id="btnCmd" data-t="voice.run"></button>
+    </div>
+    <div class="chiprow vchips" id="cmdChips"></div>
+    <p class="vnote" id="voiceEnv"></p>
+    <p class="vnote vheard" id="voiceHeard" hidden></p>
+  </div>
 
   <main id="main">
     <!-- ── 1. 진단 ── -->
@@ -1039,6 +1113,51 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
         <button type="button" class="btn-ghost danger" id="resetBtn" data-t="saved.reset"></button>
       </div>
     </section>
+
+    <!-- ── 5. 📱 스토어 인기 앱 추천 모드 ── -->
+    <section id="scStore" class="sc" hidden>
+      <p class="kicker" data-t="store.kicker"></p>
+      <h2 class="h2" data-t="store.h2"></h2>
+      <p class="lede" data-t="store.lede"></p>
+      <p class="asof">🗓️ <span data-t="store.asof"></span></p>
+      <div class="stlink" id="storeLink"></div>
+
+      <div class="stfilter">
+        <div class="stf">
+          <p class="stf-t" data-t="store.filterDevice"></p>
+          <div class="chiprow" id="stDevice" role="group"></div>
+        </div>
+        <div class="stf">
+          <p class="stf-t" data-t="store.filterPay"></p>
+          <div class="chiprow" id="stPay" role="group"></div>
+          <p class="hint" id="stPayHint"></p>
+        </div>
+        <div class="stf">
+          <p class="stf-t" data-t="store.filterCat"></p>
+          <div class="chiprow" id="stCat" role="group"></div>
+        </div>
+      </div>
+
+      <div class="searchrow">
+        <input id="stSearch" type="search" autocomplete="off" data-tp="store.searchPh" data-ta="store.searchPh">
+      </div>
+      <button type="button" class="btn-primary" id="stGo"><span data-t="store.go"></span><span class="arr" aria-hidden="true">→</span></button>
+
+      <div id="stResWrap" hidden>
+        <div class="sec-head">
+          <p class="kicker" data-t="store.resKicker"></p>
+          <h3 class="h3" data-t="store.resH2"></h3>
+        </div>
+        <div id="stCards" class="picks"></div>
+      </div>
+
+      <div class="sec-head">
+        <h3 class="h3" data-t="store.listH"></h3>
+        <p class="hint" id="stCount"></p>
+      </div>
+      <div id="stList" class="plist"></div>
+      <p class="hint st-note" data-t="store.note"></p>
+    </section>
   </main>
 
   <div class="feedback" id="feedbackBox">
@@ -1073,6 +1192,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 
 <noscript><p style="padding:24px;font-family:system-ui">이 화면은 자바스크립트가 필요합니다. · This page needs JavaScript.</p></noscript>
 
+<script>window.__PF_MINI=false;</script>
 <script>
 /* ============================================================
    픽핏 — 카탈로그 · 니즈 어휘
@@ -1264,12 +1384,240 @@ var TAGLEX = {
   }
 };
 
+/* ============================================================
+   픽핏 — 스토어 인기 앱 카탈로그 (📱 스토어 앱 추천 모드)
+   · 기준일: 2026-12-19. App Store(한국)·Google Play에 실제로 올라 있는 앱만 골랐다.
+   · 가격·평점은 적지 않는다(수시 변동) — cost(무료/인앱결제/유료)와 ads(광고 없음/적음)만 분류하고,
+     실제 요금·조건은 스토어에서 확인하도록 안내한다.
+   · ios / android 링크는 각 스토어의 실제 상세 주소다(2026-12-19 확인).
+   · ax: 웹 프로그램과 같은 니즈 6축(time·money·learn·privacy·fun·mobile)에서 이 앱이 얼마나 강한지(0~100).
+   ============================================================ */
+var STORE_ASOF = '2026-12-19';
+var STORE_CATS = ['productivity', 'schedule', 'budget', 'health', 'sleep', 'study', 'language', 'photo', 'utility', 'notes', 'focus', 'drawing'];
+
+var STORE_APPS = [
+  { id: 'sa-todoist', cat: 'productivity', device: 'both', cost: 'iap', ads: 'none',
+    ax: { time: 88, money: 55, learn: 45, privacy: 62, fun: 28, mobile: 92 }, tags: ['organize', 'routine'],
+    ios: 'https://apps.apple.com/kr/app/id572688855', android: 'https://play.google.com/store/apps/details?id=com.todoist',
+    kw: '할일,할 일,투두,체크리스트,계획,미리알림,투두리스트,todo,task,planner' },
+  { id: 'sa-ticktick', cat: 'productivity', device: 'both', cost: 'iap', ads: 'none',
+    ax: { time: 90, money: 50, learn: 48, privacy: 60, fun: 32, mobile: 90 }, tags: ['organize', 'routine'],
+    ios: 'https://apps.apple.com/kr/app/id626144601', android: 'https://play.google.com/store/apps/details?id=com.ticktick.task',
+    kw: '할일,할 일,일정,캘린더,뽀모도로,집중,체크리스트,ticktick,todo' },
+  { id: 'sa-ms-todo', cat: 'productivity', device: 'both', cost: 'free', ads: 'none',
+    ax: { time: 82, money: 88, learn: 38, privacy: 62, fun: 22, mobile: 88 }, tags: ['organize', 'routine'],
+    ios: 'https://apps.apple.com/kr/app/id1212616790', android: 'https://play.google.com/store/apps/details?id=com.microsoft.todos',
+    kw: '할일,할 일,할일목록,무료 할일,체크리스트,todo,to do' },
+  { id: 'sa-google-calendar', cat: 'schedule', device: 'both', cost: 'free', ads: 'none',
+    ax: { time: 86, money: 85, learn: 26, privacy: 46, fun: 18, mobile: 90 }, tags: ['organize', 'routine'],
+    ios: 'https://apps.apple.com/kr/app/id909319292', android: 'https://play.google.com/store/apps/details?id=com.google.android.calendar',
+    kw: '일정,캘린더,약속,스케줄,달력,calendar,schedule' },
+  { id: 'sa-timetree', cat: 'schedule', device: 'both', cost: 'iap', ads: 'low',
+    ax: { time: 78, money: 72, learn: 22, privacy: 36, fun: 30, mobile: 88 }, tags: ['organize', 'routine'],
+    ios: 'https://apps.apple.com/kr/app/id952578473', android: 'https://play.google.com/store/apps/details?id=works.jubilee.timetree',
+    kw: '약속,공유,친구,팀,모임,일정 공유,공유 캘린더,timetree' },
+  { id: 'sa-naver-calendar', cat: 'schedule', device: 'both', cost: 'free', ads: 'none',
+    ax: { time: 82, money: 86, learn: 22, privacy: 42, fun: 18, mobile: 88 }, tags: ['organize', 'routine'],
+    ios: 'https://apps.apple.com/kr/app/id592346243', android: 'https://play.google.com/store/apps/details?id=com.nhn.android.calendar',
+    kw: '일정,캘린더,음력,공휴일,네이버,달력,calendar' },
+  { id: 'sa-banksalad', cat: 'budget', device: 'both', cost: 'free', ads: 'none',
+    ax: { time: 80, money: 95, learn: 42, privacy: 36, fun: 20, mobile: 92 }, tags: ['money', 'routine'],
+    ios: 'https://apps.apple.com/kr/app/id1195804784', android: 'https://play.google.com/store/apps/details?id=com.rainist.banksalad2',
+    kw: '가계부,소비,지출,카드값,자산,돈,보험,용돈,budget,spending' },
+  { id: 'sa-spendee', cat: 'budget', device: 'both', cost: 'iap', ads: 'none',
+    ax: { time: 58, money: 90, learn: 32, privacy: 56, fun: 20, mobile: 85 }, tags: ['money'],
+    ios: 'https://apps.apple.com/kr/app/id635861140', android: 'https://play.google.com/store/apps/details?id=com.cleevio.spendee',
+    kw: '가계부,소비,지출,예산,수기 가계부,가계부 추천,spendee,budget' },
+  { id: 'sa-ynab', cat: 'budget', device: 'both', cost: 'iap', ads: 'none',
+    ax: { time: 52, money: 95, learn: 58, privacy: 58, fun: 16, mobile: 82 }, tags: ['money'],
+    ios: 'https://apps.apple.com/kr/app/id1010865877', android: 'https://play.google.com/store/apps/details?id=com.youneedabudget.evergreen.app',
+    kw: '예산,가계부,저축,지출,돈 관리,ynab,budget' },
+  { id: 'sa-myfitnesspal', cat: 'health', device: 'both', cost: 'iap', ads: 'low',
+    ax: { time: 55, money: 62, learn: 55, privacy: 46, fun: 28, mobile: 88 }, tags: ['health', 'routine'],
+    ios: 'https://apps.apple.com/kr/app/id341232718', android: 'https://play.google.com/store/apps/details?id=com.myfitnesspal.android',
+    kw: '칼로리,다이어트,식단,체중,운동,건강,myfitnesspal,diet' },
+  { id: 'sa-yazio', cat: 'health', device: 'both', cost: 'iap', ads: 'low',
+    ax: { time: 62, money: 56, learn: 50, privacy: 46, fun: 24, mobile: 88 }, tags: ['health', 'routine'],
+    ios: 'https://apps.apple.com/kr/app/id946099227', android: 'https://play.google.com/store/apps/details?id=com.yazio.android',
+    kw: '칼로리,다이어트,단식,식단,체중,건강,yazio,diet' },
+  { id: 'sa-daylio', cat: 'health', device: 'both', cost: 'iap', ads: 'none',
+    ax: { time: 78, money: 66, learn: 42, privacy: 66, fun: 36, mobile: 90 }, tags: ['health', 'routine'],
+    ios: 'https://apps.apple.com/kr/app/id1194023242', android: 'https://play.google.com/store/apps/details?id=net.daylio',
+    kw: '기분,기분일기,감정,일기,무드,습관,daylio,mood' },
+  { id: 'sa-loop-habit', cat: 'health', device: 'android', cost: 'free', ads: 'none',
+    ax: { time: 70, money: 90, learn: 40, privacy: 80, fun: 22, mobile: 85 }, tags: ['health', 'routine'],
+    android: 'https://play.google.com/store/apps/details?id=org.isoron.uhabits',
+    kw: '습관,루틴,체크,매일,습관 기록,loop,habit,routine' },
+  { id: 'sa-sleepcycle', cat: 'sleep', device: 'both', cost: 'iap', ads: 'low',
+    ax: { time: 55, money: 55, learn: 55, privacy: 46, fun: 26, mobile: 88 }, tags: ['health', 'routine'],
+    ios: 'https://apps.apple.com/kr/app/id320606217', android: 'https://play.google.com/store/apps/details?id=com.northcube.sleepcycle',
+    kw: '수면,잠,불면,알람,숙면,기상,sleep' },
+  { id: 'sa-calm', cat: 'sleep', device: 'both', cost: 'iap', ads: 'none',
+    ax: { time: 50, money: 45, learn: 40, privacy: 56, fun: 32, mobile: 85 }, tags: ['health', 'routine'],
+    ios: 'https://apps.apple.com/kr/app/id571800810', android: 'https://play.google.com/store/apps/details?id=com.calm.android',
+    kw: '수면,명상,잠,불면,호흡,마음,calm,meditation,sleep' },
+  { id: 'sa-headspace', cat: 'sleep', device: 'both', cost: 'iap', ads: 'none',
+    ax: { time: 50, money: 42, learn: 46, privacy: 56, fun: 32, mobile: 85 }, tags: ['health', 'routine'],
+    ios: 'https://apps.apple.com/kr/app/id493145008', android: 'https://play.google.com/store/apps/details?id=com.getsomeheadspace.android',
+    kw: '명상,수면,마음,호흡,스트레스,headspace,meditation' },
+  { id: 'sa-ankidroid', cat: 'study', device: 'android', cost: 'free', ads: 'none',
+    ax: { time: 80, money: 92, learn: 97, privacy: 70, fun: 22, mobile: 88 }, tags: ['exam', 'study', 'language'],
+    android: 'https://play.google.com/store/apps/details?id=com.ichi2.anki',
+    kw: '암기,단어,외우,플래시카드,간격 반복,시험,자격증,전기기능사,anki,flashcard' },
+  { id: 'sa-ankimobile', cat: 'study', device: 'ios', cost: 'paid', ads: 'none',
+    ax: { time: 80, money: 58, learn: 97, privacy: 76, fun: 22, mobile: 92 }, tags: ['exam', 'study', 'language'],
+    ios: 'https://apps.apple.com/kr/app/id373493387',
+    kw: '암기,단어,외우,플래시카드,간격 반복,시험,자격증,전기기능사,anki,flashcard' },
+  { id: 'sa-quizlet', cat: 'study', device: 'both', cost: 'iap', ads: 'low',
+    ax: { time: 75, money: 56, learn: 90, privacy: 46, fun: 42, mobile: 90 }, tags: ['exam', 'study', 'language'],
+    ios: 'https://apps.apple.com/kr/app/id546473125', android: 'https://play.google.com/store/apps/details?id=com.quizlet.quizletandroid',
+    kw: '암기,단어,외우,낱말카드,시험,공부,외국어,quizlet,flashcard' },
+  { id: 'sa-khanacademy', cat: 'study', device: 'both', cost: 'free', ads: 'none',
+    ax: { time: 60, money: 95, learn: 92, privacy: 66, fun: 36, mobile: 85 }, tags: ['study'],
+    ios: 'https://apps.apple.com/kr/app/id469863705', android: 'https://play.google.com/store/apps/details?id=org.khanacademy.android',
+    kw: '수학,과학,강의,공부,학습,무료 강의,khan,khanacademy' },
+  { id: 'sa-photomath', cat: 'study', device: 'both', cost: 'iap', ads: 'none',
+    ax: { time: 70, money: 45, learn: 92, privacy: 40, fun: 36, mobile: 92 }, tags: ['study'],
+    ios: 'https://apps.apple.com/kr/app/id919087726', android: 'https://play.google.com/store/apps/details?id=com.microblink.photomath',
+    kw: '수학,문제풀이,풀이,계산,숙제,math,photomath' },
+  { id: 'sa-duolingo', cat: 'language', device: 'both', cost: 'iap', ads: 'low',
+    ax: { time: 80, money: 60, learn: 93, privacy: 46, fun: 56, mobile: 92 }, tags: ['language', 'study'],
+    ios: 'https://apps.apple.com/kr/app/id570060128', android: 'https://play.google.com/store/apps/details?id=com.duolingo',
+    kw: '영어,일본어,중국어,외국어,회화,단어,언어,duolingo' },
+  { id: 'sa-papago', cat: 'language', device: 'both', cost: 'free', ads: 'low',
+    ax: { time: 88, money: 86, learn: 46, privacy: 46, fun: 26, mobile: 92 }, tags: ['language', 'travel'],
+    ios: 'https://apps.apple.com/kr/app/id1147874819', android: 'https://play.google.com/store/apps/details?id=com.naver.labs.translator',
+    kw: '일본어,번역,통역,여행,회화,영어,번역기,papago,translate' },
+  { id: 'sa-google-translate', cat: 'language', device: 'both', cost: 'free', ads: 'none',
+    ax: { time: 88, money: 90, learn: 46, privacy: 52, fun: 20, mobile: 92 }, tags: ['language', 'travel'],
+    ios: 'https://apps.apple.com/kr/app/id414706506', android: 'https://play.google.com/store/apps/details?id=com.google.android.apps.translate',
+    kw: '번역,여행,통역,외국어,영어,일본어,translate' },
+  { id: 'sa-google-photos', cat: 'photo', device: 'both', cost: 'free', ads: 'none',
+    ax: { time: 80, money: 76, learn: 26, privacy: 56, fun: 32, mobile: 90 }, tags: ['data', 'privacy'],
+    ios: 'https://apps.apple.com/kr/app/id962194608', android: 'https://play.google.com/store/apps/details?id=com.google.android.apps.photos',
+    kw: '사진,백업,사진 백업,용량,정리,포토,photo,backup' },
+  { id: 'sa-snapseed', cat: 'photo', device: 'both', cost: 'free', ads: 'none',
+    ax: { time: 65, money: 95, learn: 40, privacy: 66, fun: 56, mobile: 88 }, tags: ['fun'],
+    ios: 'https://apps.apple.com/kr/app/id439438619', android: 'https://play.google.com/store/apps/details?id=com.niksoftware.snapseed',
+    kw: '사진,보정,사진 편집,필터,밝기,snapseed,edit' },
+  { id: 'sa-capcut', cat: 'photo', device: 'both', cost: 'iap', ads: 'low',
+    ax: { time: 85, money: 66, learn: 50, privacy: 36, fun: 72, mobile: 90 }, tags: ['fun'],
+    ios: 'https://apps.apple.com/kr/app/id1500855883', android: 'https://play.google.com/store/apps/details?id=com.lemon.lvoverseas',
+    kw: '영상,편집,영상 편집,자막,숏폼,유튜브,릴스,capcut,video' },
+  { id: 'sa-bitwarden', cat: 'utility', device: 'both', cost: 'free', ads: 'none',
+    ax: { time: 75, money: 85, learn: 40, privacy: 97, fun: 12, mobile: 88 }, tags: ['privacy'],
+    ios: 'https://apps.apple.com/kr/app/id1137397744', android: 'https://play.google.com/store/apps/details?id=com.x8bit.bitwarden',
+    kw: '비밀번호,패스워드,보안,2단계,계정,비번,password,bitwarden' },
+  { id: 'sa-adobe-scan', cat: 'utility', device: 'both', cost: 'iap', ads: 'none',
+    ax: { time: 85, money: 56, learn: 56, privacy: 52, fun: 16, mobile: 88 }, tags: ['data', 'study'],
+    ios: 'https://apps.apple.com/kr/app/id1199564834', android: 'https://play.google.com/store/apps/details?id=com.adobe.scan.android',
+    kw: '스캔,PDF,문서,시험지,노트 정리,scan,pdf' },
+  { id: 'sa-notion', cat: 'notes', device: 'both', cost: 'iap', ads: 'none',
+    ax: { time: 75, money: 66, learn: 72, privacy: 52, fun: 32, mobile: 85 }, tags: ['study', 'organize'],
+    ios: 'https://apps.apple.com/kr/app/id1232780281', android: 'https://play.google.com/store/apps/details?id=notion.id',
+    kw: '노트,메모,정리,공부 노트,계획,올인원,notion,note' },
+  { id: 'sa-obsidian', cat: 'notes', device: 'both', cost: 'free', ads: 'none',
+    ax: { time: 60, money: 76, learn: 76, privacy: 90, fun: 26, mobile: 78 }, tags: ['study', 'organize'],
+    ios: 'https://apps.apple.com/kr/app/id1557175442', android: 'https://play.google.com/store/apps/details?id=md.obsidian',
+    kw: '노트,메모,마크다운,지식,정리,기록,obsidian,note' },
+  { id: 'sa-goodnotes', cat: 'notes', device: 'both', cost: 'iap', ads: 'none',
+    ax: { time: 65, money: 56, learn: 76, privacy: 52, fun: 46, mobile: 80 }, tags: ['study', 'exam'],
+    ios: 'https://apps.apple.com/kr/app/id1444383602', android: 'https://play.google.com/store/apps/details?id=com.goodnotes.android.app',
+    kw: '필기,노트,아이패드,PDF,손글씨,공부 노트,goodnotes' },
+  { id: 'sa-forest', cat: 'focus', device: 'both', cost: 'iap', ads: 'none',
+    ax: { time: 85, money: 66, learn: 60, privacy: 62, fun: 56, mobile: 90 }, tags: ['routine', 'study'],
+    ios: 'https://apps.apple.com/kr/app/id866450515', android: 'https://play.google.com/store/apps/details?id=cc.forestapp',
+    kw: '집중,공부,폰,딴짓,타이머,뽀모도로,forest,focus' },
+  { id: 'sa-ypt', cat: 'focus', device: 'both', cost: 'iap', ads: 'low',
+    ax: { time: 82, money: 66, learn: 72, privacy: 46, fun: 46, mobile: 92 }, tags: ['routine', 'exam'],
+    ios: 'https://apps.apple.com/kr/app/id1441909643', android: 'https://play.google.com/store/apps/details?id=com.pallo.passiontimerscoped',
+    kw: '집중,공부,공부 시간,타이머,스터디,시험,공부 기록,ypt,열품타' },
+  { id: 'sa-ibispaint', cat: 'drawing', device: 'both', cost: 'iap', ads: 'low',
+    ax: { time: 55, money: 80, learn: 62, privacy: 46, fun: 90, mobile: 90 }, tags: ['fun'],
+    ios: 'https://apps.apple.com/kr/app/id450722833', android: 'https://play.google.com/store/apps/details?id=jp.ne.ibis.ibispaintx.app',
+    kw: '그림,드로잉,그림 그리기,일러스트,애니,스케치,ibis,draw' },
+  { id: 'sa-procreate', cat: 'drawing', device: 'ios', cost: 'paid', ads: 'none',
+    ax: { time: 50, money: 60, learn: 66, privacy: 76, fun: 95, mobile: 75 }, tags: ['fun'],
+    ios: 'https://apps.apple.com/kr/app/id425073498',
+    kw: '그림,드로잉,아이패드,일러스트,애니,procreate,draw' }
+];
+
+/* 스토어 앱 표시 — 웹 프로그램(카탈로그)과 구분한다 */
+STORE_APPS.forEach(function (a) { a.st = 1; });
+
 var I18N = {};
 /* 픽핏 — 한국어 */
 I18N.ko = {
   feedback: { btn: '의견 보내기', note: '익명 Google 폼 · 로그인·이메일 수집 없음', aria: '익명 Google 폼으로 의견 보내기(새 탭에서 열립니다)' },
   app: '픽핏', sub: '니즈 → TOP 3',
-  nav: { start: '진단', result: '결과', catalog: '목록', saved: '보관' },
+  nav: { start: '진단', result: '결과', catalog: '목록', saved: '보관', store: '스토어' },
+  scat: { productivity: '생산성·할일', schedule: '일정·캘린더', budget: '가계부·소비', health: '건강·습관', sleep: '수면·명상', study: '학습·암기', language: '외국어·번역', photo: '사진·영상', utility: '유틸리티', notes: '메모·노트', focus: '집중·공부', drawing: '그림·창작' },
+  store: {
+    kicker: 'MODE · STORE APPS',
+    h2: '스토어 인기 앱 추천',
+    lede: 'App Store·Google Play에서 바로 받아 쓰는 검증된 앱 36종을 같은 니즈 6축으로 재서, 지금 내게 맞는 셋을 추립니다.',
+    asof: '기준일 2026-12-19 · 요금·평점·기능은 스토어에서 수시로 바뀔 수 있어요.',
+    filterDevice: '내 기종',
+    dev: { both: '둘 다', ios: 'iPhone', android: 'Android' },
+    filterPay: '요금·광고',
+    pay: { all: '전체', free: '완전 무료', adlite: '무광고·저광고', iap: '인앱결제 포함' },
+    payHint: { free: '구독·결제 없이 무료', adlite: '광고 없음 또는 적음', iap: '무료+구독·유료 구매 포함' },
+    filterCat: '목적',
+    catAll: '전체',
+    searchPh: '앱 이름·키워드로 찾기 (예: 수면, 가계부)',
+    go: '내 니즈로 스토어 앱 추리기',
+    linked: '내 니즈 지문 연동됨 · {code}',
+    notLinked: '진단을 먼저 하면 내 니즈에 맞춰 더 정확해져요.',
+    toStart: '진단하러 가기',
+    resKicker: 'STORE · TOP 3',
+    resH2: '스토어에서 지금 고를 셋',
+    why1: '왜 다른 앱보다 지금 내게 맞나 (1위)',
+    whyN: '이 자리에 온 이유',
+    pro: '장점',
+    con: '주의·단점',
+    costTag: { free: '완전 무료', iap: '인앱결제 포함', paid: '유료 구매' },
+    adsTag: { none: '광고 없음', low: '광고 적음' },
+    openIos: 'App Store에서 보기',
+    openAndroid: 'Google Play에서 보기',
+    listH: '스토어 앱 전체 목록',
+    listCount: '{n}개',
+    empty: '조건에 맞는 스토어 앱이 없어요. 필터를 넓히거나 검색어를 바꿔 보세요.',
+    iosOnly: 'iPhone·iPad 전용',
+    androidOnly: 'Android 전용',
+    detail: '자세히',
+    copy: '복사',
+    save: '저장',
+    note: '요금(무료·인앱결제·유료 구매)과 광고 여부는 기준일 2026-12-19에 공개된 스토어 정보를 바탕으로 정리한 참고값이며, 실제 요금·평점·기능은 앱 업데이트에 따라 달라질 수 있어요. 설치 전 스토어의 최신 정보와 개인정보 처리방침을 꼭 확인하세요. 픽핏은 어떤 앱 제작사와도 관련 없는 독립 도구이며, 앱 이름·상표는 각 권리자에게 있어요.'
+  },
+  voice: {
+    barLabel: '음성·명령 실행',
+    mic: '음성 명령 말하기',
+    micStop: '듣는 중… 탭해서 멈추기',
+    micFallback: '명령 입력',
+    ph: '명령: 스토어 앱 모드 · 웹 도구 모드 · 검색 수면 · 설정 열기',
+    run: '실행',
+    envWeb: '음성 인식(Web Speech API) 지원 브라우저 — 🎤를 누르고 말하거나 입력해도 돼요.',
+    envFallback: '이 브라우저(앱 안 브라우저 등)는 음성 인식을 지원하지 않아 입력·키보드 받아쓰기로 자동 전환했어요.',
+    heard: '들은 말: “{text}”',
+    typed: '입력한 명령: “{text}”',
+    unknown: '‘{text}’ 명령은 몰라요. 예: 스토어 앱 모드, 웹 도구 모드, 검색 수면, 설정 열기, 초기화.',
+    examples: ['스토어 앱 모드', '웹 도구 모드', '검색 수면', '설정 열기', '초기화'],
+    errNotAllowed: '마이크 권한이 없어 명령 입력으로 바꿔 주세요.',
+    errNoSpeech: '잘 못 들었어요. 한 번 더 말해 보세요.',
+    errFailed: '음성 인식을 못 했어요. 명령 입력을 이용해 주세요.',
+    toastStore: '스토어 앱 추천 모드로 이동했어요.',
+    toastWeb: '웹 도구 모드로 이동했어요.',
+    toastStart: '진단 화면이에요.',
+    toastResult: '결과 화면이에요.',
+    toastCatalog: '목록 화면이에요.',
+    toastSaved: '보관함이에요.',
+    toastSettings: '화면 설정을 열었어요.',
+    toastReset: '초기화는 확인 창에서 한 번 더 물어봐요.',
+    toastSearch: '“{word}” 검색 결과 {n}개를 보여 줘요.',
+    toastSearchNone: '“{word}”에 맞는 항목이 없어요. 다른 낱말로 찾아보세요.',
+    toastRun: '내 니즈로 다시 추렸어요.',
+    toastRunEmpty: '조건에 맞는 항목이 없어요. 필터를 넓혀 보세요.'
+  },
   ax: { time: '시간 절약', money: '비용·수익', learn: '학습', privacy: '보안·프라이버시', fun: '재미·몰입', mobile: '모바일 즉시성' },
   axS: { time: '시간', money: '비용', learn: '학습', privacy: '보안', fun: '재미', mobile: '모바일' },
   axWhy: {
@@ -1386,6 +1734,13 @@ I18N.ko = {
     trade: '대신 {axis} 쪽은 {v}점으로 약합니다.',
     short: '니즈 {rank}순위인 {axis} — 이 도구가 그 자리를 맡습니다.',
     strength: '이 도구가 가장 강한 축은 {axis} {p}점입니다.',
+    strength2: '또 다른 강점은 {axis} {p}점입니다.',
+    kw: '적어 주신 “{kw}”와 바로 맞닿은 앱이에요.',
+    freeClean: '완전 무료(광고 없음)라 부담 없이 시작할 수 있어요.',
+    freeLow: '완전 무료라 부담 없이 시작할 수 있어요. 일부 화면에 광고가 있어요.',
+    paidOnce: '한 번 결제하면 구독·광고 없이 계속 쓸 수 있어요.',
+    iapNoAds: '무료로 시작하고 필요한 기능만 유료로 열 수 있어요. 광고는 없어요.',
+    iapWithAds: '무료로 시작하고 필요한 기능만 유료로 열 수 있어요. 무료 버전에는 일부 광고가 있어요.',
   },
   misc: {
     close: '닫기', copyOk: '복사했어요', copyFail: '복사가 막혀 있어요.',
@@ -1432,14 +1787,119 @@ I18N.ko = {
     tripcost: { n: '여행 경비 계산기', d: '환율·항공·숙소·식비를 한 표에 놓고 예산 안에서 나눕니다.', c: '환율과 요금은 수시로 바뀌니 출발 전 다시 확인하세요.' },
     healthlog: { n: '건강 기록 앱', d: '수면·몸무게·복약을 짧게 남겨 변화를 눈으로 보게 합니다.', c: '기록은 참고이며 진단이 아닙니다. 몸이 아프면 병원에 가세요.' }
   },
+  sapps: {
+    'sa-todoist': { n: 'Todoist', d: '“내일 3시 회의 준비”처럼 적으면 날짜·반복을 알아서 나눠 주는 할 일 앱.', pro: '입력이 빠르고 반복·라벨·위젯이 촘촘해 할 일이 많을수록 힘을 냅니다.', con: '무료 플랜은 활성 프로젝트 수와 리마인더에 제한이 있고, Pro는 구독이에요.' },
+    'sa-ticktick': { n: 'TickTick', d: '할 일·달력·뽀모도로 타이머를 한 앱에 합친 생산성 도구.', pro: '할 일과 일정을 한 화면에서 보고 집중 타이머까지 쓸 수 있어요.', con: '캘린더 통합·위젯 등 일부 기능은 Premium 구독이 필요해요.' },
+    'sa-ms-todo': { n: 'Microsoft To Do', d: '마이크로소프트 계정으로 기기 간 동기화되는 무료 할 일 앱.', pro: '완전 무료·광고 없음. 오늘 할 일(My Day)과 단계별 체크가 깔끔해요.', con: '고급 반복·프로젝트 기능은 적어 복잡한 업무 관리에는 아쉬워요.' },
+    'sa-google-calendar': { n: 'Google 캘린더', d: '구글 계정 일정과 할 일을 한곳에서 보는 기본 캘린더.', pro: '무료·광고 없음, 여러 기기와 공유 일정이 매끄러워요.', con: '구글 계정 기반이라 계정 관리와 개인정보 설정을 직접 확인해야 해요.' },
+    'sa-timetree': { n: 'TimeTree', d: '친구·가족·팀과 달력을 함께 쓰는 공유 캘린더.', pro: '공유 캘린더 하나로 약속·마감을 같이 보고 채팅도 할 수 있어요.', con: '무료는 일부 광고가 표시되고, 광고 제거·고급 기능은 유료예요.' },
+    'sa-naver-calendar': { n: '네이버 캘린더', d: '네이버 계정·메일·지도와 엮인 한국형 일정 앱.', pro: '무료·광고 없음, 음력·공휴일·기념일과 위젯이 국내 일정에 맞춰져 있어요.', con: '네이버 서비스 연동이 전제라 다른 계정과의 동기화는 단순한 편이에요.' },
+    'sa-banksalad': { n: '뱅크샐러드', d: '카드·계좌·보험을 연결해 소비와 자산을 한눈에 보는 가계부.', pro: '완전 무료로 카드 소비 분류·자산·보험 점검까지 자동으로 보여 줘요.', con: '금융 정보 연동이 필요해 개인정보 처리방침과 연동 범위를 꼭 확인하세요.' },
+    'sa-spendee': { n: 'Spendee', d: '직접 입력하는 깔끔한 수기 가계부. 예산과 공유 지갑을 지원.', pro: '깔끔한 입력 화면과 여러 지갑·공유 예산이 편해요.', con: '예산·공유 지갑 등 핵심 기능 일부는 Premium 구독이에요.' },
+    'sa-ynab': { n: 'YNAB', d: '“미리 저축·지출 배분” 방식으로 쓰는 예산 관리 앱.', pro: '남는 돈을 목적별로 배분하는 방식이라 충동 지출을 줄이는 데 강해요.', con: '정식 사용에는 별도 구독 결제가 필요하고 배우는 데 시간이 들어요.' },
+    'sa-myfitnesspal': { n: 'MyFitnessPal', d: '음식 칼로리·영양소를 기록하는 대표 다이어트 앱.', pro: '음식 데이터베이스가 방대해 먹은 것을 검색해 빠르게 기록할 수 있어요.', con: '바코드 스캔·영양 상세 등 일부 기능은 Premium이고, 무료 버전에는 광고가 있어요.' },
+    'sa-yazio': { n: '야지오 (Yazio)', d: '식단·단식·체중 기록을 한 번에 하는 칼로리 관리 앱.', pro: '간단한 식단 기록과 단식 타이머가 한 화면에 정리돼 있어요.', con: '많이 쓰는 기능은 PRO 구독이 필요하고 무료 버전에는 광고가 있어요.' },
+    'sa-daylio': { n: '데일리오 (Daylio)', d: '기분과 활동을 두 번 탭으로 기록하는 감정 일기.', pro: '두 번의 탭이면 충분해 꾸준히 쓰기 쉽고, 기분 통계를 보여 줘요.', con: '통계·백업·테마 등 일부 기능은 유료이고 의학적 진단이 아니에요.' },
+    'sa-loop-habit': { n: 'Loop 습관제조기', d: '광고·결제 없이 쓰는 오픈소스 습관 기록 앱(Android).', pro: '완전 무료·광고 없음, 오픈소스라 기록이 기기에만 남아요.', con: 'Android 전용이고 iPhone·PC 동기화는 지원하지 않아요.' },
+    'sa-sleepcycle': { n: 'Sleep Cycle', d: '수면 단계를 분석해 얕은 잠일 때 알람을 울리는 수면 앱.', pro: '수면 패턴 그래프와 얕은 수면 알람으로 기상이 한결 가벼워져요.', con: '정확한 분석·장기 통계는 Premium 구독이고 무료 버전에는 광고가 있어요. 의학적 진단이 아닙니다.' },
+    'sa-calm': { n: 'Calm', d: '수면 이야기·명상·호흡을 모은 마음 챙김 앱.', pro: '잠자기 전 수면 이야기와 호흡 안내가 풍부하고 화면이 차분해요.', con: '핵심 콘텐츠 대부분은 구독이 필요해요.' },
+    'sa-headspace': { n: 'Headspace', d: '짧은 명상과 수면 사운드를 단계별로 알려 주는 명상 앱.', pro: '처음 하는 사람도 따라 하기 쉬운 입문 코스가 잘 갖춰져 있어요.', con: '무료 체험은 짧고 대부분의 명상·수면 콘텐츠는 구독이에요.' },
+    'sa-ankidroid': { n: 'AnkiDroid', d: '간격 반복(spaced repetition) 암기 카드를 쓰는 Android용 앱.', pro: '완전 무료·광고 없음, 오픈소스로 시험 암기에 검증된 방식이에요.', con: 'Android 전용이고 카드 만들기·설정이 처음엔 낯설 수 있어요.' },
+    'sa-ankimobile': { n: 'AnkiMobile', d: 'Anki 공식 iPhone·iPad 암기 카드 앱. 한 번 결제로 계속 사용.', pro: '간격 반복 엔진을 아이폰·아이패드에서 광고·구독 없이 써요.', con: '유료 앱(일시불)이고 카드 생성·동기화 설정이 처음엔 낯설 수 있어요.' },
+    'sa-quizlet': { n: 'Quizlet', d: '남이 만든 낱말카드 세트를 검색해 바로 외우는 학습 앱.', pro: '전기·영어·일본어 등 기성 세트가 많아 검색해 바로 외울 수 있어요.', con: '무료는 광고가 있고 오프라인·맞춤 학습 일부는 Plus 구독이에요.' },
+    'sa-khanacademy': { n: 'Khan Academy', d: '수학·과학·경제를 무료로 배우는 비영리 교육 앱.', pro: '완전 무료·광고 없음, 기초 개념 강의와 연습 문제가 체계적이에요.', con: '한국어 콘텐츠는 수학·과학 위주라 전기기능사 같은 자격증 대비와는 직접 맞지 않아요.' },
+    'sa-photomath': { n: 'Photomath', d: '수학 문제를 카메라로 찍으면 단계별 풀이를 보여 주는 앱.', pro: '풀이 과정을 단계별로 보여 줘서 “왜 그런지” 이해하는 데 도움이 돼요.', con: '수학 중심이라 자격증 암기에는 안 맞고, 상세 풀이 등 일부 기능은 Plus 구독이에요.' },
+    'sa-duolingo': { n: 'Duolingo', d: '하루 5분 게임처럼 외국어를 익히는 언어 학습 앱.', pro: '짧은 레슨과 알림으로 일본어·영어를 꾸준히 쌓기 좋아요.', con: '무료는 광고가 있고, 초급 이후 실제 여행 회화는 부족할 수 있어요.' },
+    'sa-papago': { n: '파파고 (Papago)', d: '네이버의 번역·회화·사진 번역 앱. 한국어-일본어에 강해요.', pro: '한국어↔일본어 번역 품질이 좋고 오프라인 간단 번역도 있어요.', con: '일부 화면에 광고가 있고 정식 통역은 유료 플러스가 따로 있어요.' },
+    'sa-google-translate': { n: 'Google 번역', d: '100개 이상 언어를 글자·카메라·음성으로 번역하는 무료 앱.', pro: '완전 무료·광고 없음, 카메라·대화 번역으로 여행에서 바로 쓰기 좋아요.', con: '정확한 번역이 필요할 때는 원문과 공식 표기를 확인하세요.' },
+    'sa-google-photos': { n: 'Google 포토', d: '사진을 자동 백업하고 검색·정리해 주는 Google 사진 앱.', pro: '무료로 백업·검색·정리가 되고 기기를 바꿔도 사진이 남아요.', con: '15GB 이후 저장공간은 Google One 유료 구독이에요. 업로드 전 동기화 설정을 확인하세요.' },
+    'sa-snapseed': { n: 'Snapseed', d: '무료로 쓰는 구글의 사진 보정 앱. 광고·결제가 없어요.', pro: '완전 무료·광고 없음, 손가락으로 밀어 밝기·색감을 정교하게 보정해요.', con: '기능이 보정에 집중돼 있어 영상 편집이나 AI 생성은 없어요.' },
+    'sa-capcut': { n: 'CapCut', d: '자동 자막·템플릿으로 숏폼 영상을 빠르게 편집하는 앱.', pro: '무료로 쓸 수 있는 템플릿·자막 기능이 많아 초보도 결과물이 깔끔해요.', con: '일부 효과·내보내기는 유료이고 광고가 표시될 수 있어요. 해외 서비스라 약관을 확인하세요.' },
+    'sa-bitwarden': { n: 'Bitwarden', d: '사이트마다 다른 비밀번호를 한 곳에서 저장·자동 입력하는 관리자.', pro: '핵심 기능은 완전 무료·광고 없음, 오픈소스라 보안 검증이 공개돼 있어요.', con: '마스터 비밀번호를 잃으면 복구가 어렵고 고급 기능은 유료 구독이에요.' },
+    'sa-adobe-scan': { n: 'Adobe Scan', d: '종이나 칠판을 찍어 글자를 인식(OCR)해 PDF로 저장하는 스캔 앱.', pro: '찍으면 자동으로 보정·글자 인식까지 해 시험 자료 정리에 좋아요.', con: '글자 인식·여러 쪽 저장 등 일부 기능은 유료 구독이고 계정 로그인이 필요해요.' },
+    'sa-notion': { n: 'Notion', d: '메모·할 일·표를 한 페이지에 합치는 올인원 노트 앱.', pro: '강의 노트·오답·계획을 한 페이지에 정리하고 기기 간 동기화할 수 있어요.', con: '팀 기능·AI 등은 유료 구독이고 기능이 많아 처음엔 헷갈릴 수 있어요.' },
+    'sa-obsidian': { n: 'Obsidian', d: '내 노트를 마크다운 파일로 기기에 저장하는 지식 관리 앱.', pro: '개인용은 무료·광고 없음, 노트가 파일로 남아 인터넷 없이도 내 것이 돼요.', con: '기기 간 동기화는 유료(Sync)이고 플러그인 설정은 초보자에게 어려울 수 있어요.' },
+    'sa-goodnotes': { n: 'Goodnotes', d: '아이패드·태블릿에서 손글씨로 필기하고 PDF에 주석을 다는 노트 앱.', pro: '손글씨 필기와 PDF 주석이 자연스러워 필기 중심 공부에 강해요.', con: '무료 버전은 노트 수 등에 제한이 있고, 대부분 기능은 구독(또는 구매)이에요.' },
+    'sa-forest': { n: 'Forest', d: '집중한 시간 동안 나무를 키우는 집중 타이머. 앱을 벗어나면 나무가 시들어요.', pro: '시각적 보상이 있어 공부할 때 폰을 손에서 놓기 좋아요.', con: '무료로 받을 수 있지만 유료 Pro가 필요하고, 앱을 강제로 잠그지는 않아요.' },
+    'sa-ypt': { n: '열품타 (YPT)', d: '공부 시간을 재고 스터디 그룹과 순위를 함께 보는 한국형 공부 타이머.', pro: '공부 시간이 자동으로 기록되고 스터디 그룹으로 함께 이어서 공부하기 좋아요.', con: '일부 기능은 이용권이 필요하고, 공부 시간 비교로 지칠 수 있으니 페이스를 지키세요.' },
+    'sa-ibispaint': { n: '이비스 페인트 X', d: '폰·태블릿에서 애니풍 그림을 그리는 무료 드로잉 앱.', pro: '무료로 기능이 많고 브러시·레이어·타임랩스가 있어 그림 입문에 충분해요.', con: '무료는 광고가 있고, 고급 기능·광고 제거는 유료 플랜이에요.' },
+    'sa-procreate': { n: 'Procreate', d: '아이패드에서 쓰는 대표 유료 드로잉 앱. 한 번 결제로 계속 사용.', pro: '결제 한 번으로 광고·구독 없이 브러시와 레이어·애니메이션 기능을 써요.', con: 'iPad 전용 유료 앱(일시불)이라 아이폰만 있다면 쓸 수 없어요.' }
+  },
   note: '픽핏은 니즈 6축과 프로그램의 강점을 견줘 순위를 계산하는 참고 도구입니다. 추천은 정답이 아니며, 어떤 프로그램을 쓸지에 대한 최종 판단과 책임은 이용자 본인에게 있습니다. 입력·결과·후보는 이 브라우저에만 저장되고 서버로 전송되지 않습니다'
 };
 
-/* 픽핏 — English */
+/* PickFit — English */
 I18N.en = {
   feedback: { btn: 'Send feedback', note: 'Anonymous Google Form · no login or email collected', aria: 'Send feedback through an anonymous Google Form (opens in a new tab)' },
   app: 'PickFit', sub: 'NEEDS → TOP 3',
-  nav: { start: 'Check', result: 'Picks', catalog: 'Catalog', saved: 'Saved' },
+  nav: { start: 'Check', result: 'Picks', catalog: 'Catalog', saved: 'Saved', store: 'Store' },
+  scat: { productivity: 'Productivity · to-do', schedule: 'Schedule · calendar', budget: 'Budget · spending', health: 'Health · habits', sleep: 'Sleep · mind', study: 'Study · memory', language: 'Language · translate', photo: 'Photo · video', utility: 'Utilities', notes: 'Notes · knowledge', focus: 'Focus · study timer', drawing: 'Drawing · art' },
+  store: {
+    kicker: 'MODE · STORE APPS',
+    h2: 'Popular store apps, picked for you',
+    lede: '36 proven apps you can install straight from the App Store or Google Play, measured on the same six needs axes to pick three for you right now.',
+    asof: 'As of 2026-12-19 · prices, ratings and features can change in the store at any time.',
+    filterDevice: 'My device',
+    dev: { both: 'Both', ios: 'iPhone', android: 'Android' },
+    filterPay: 'Price & ads',
+    pay: { all: 'All', free: 'Completely free', adlite: 'No / few ads', iap: 'In-app purchases OK' },
+    payHint: { free: 'Free, no subscription', adlite: 'No or few ads', iap: 'Free + subs or paid upgrades' },
+    filterCat: 'Purpose',
+    catAll: 'All',
+    searchPh: 'Search apps by name or keyword (e.g. sleep, budget)',
+    go: 'Pick store apps for my needs',
+    linked: 'Linked to your need fingerprint · {code}',
+    notLinked: 'Run the check first to tailor this more closely to your needs.',
+    toStart: 'Go to check',
+    resKicker: 'STORE · TOP 3',
+    resH2: 'Three to install from the store now',
+    why1: 'Why this suits you more than other apps right now (No. 1)',
+    whyN: 'Why it landed here',
+    pro: 'Pros',
+    con: 'Watch out',
+    costTag: { free: 'Completely free', iap: 'In-app purchases', paid: 'Paid app' },
+    adsTag: { none: 'No ads', low: 'Few ads' },
+    openIos: 'Open in App Store',
+    openAndroid: 'Open in Google Play',
+    listH: 'All store apps',
+    listCount: '{n}',
+    empty: 'No store app matches these filters. Widen the filters or change the search word.',
+    iosOnly: 'iPhone & iPad only',
+    androidOnly: 'Android only',
+    detail: 'Details',
+    copy: 'Copy',
+    save: 'Save',
+    note: 'Price type (free · in-app purchases · paid app) and ads are reference labels compiled from store listings public as of 2026-12-19; actual prices, ratings and features may change with app updates. Check the latest store page and privacy policy before installing. PickFit is independent and not affiliated with any app maker; app names and trademarks belong to their respective owners.'
+  },
+  voice: {
+    barLabel: 'Voice & commands',
+    mic: 'Say a voice command',
+    micStop: 'Listening… tap to stop',
+    micFallback: 'Type a command',
+    ph: 'Commands: store app mode · web tool mode · search sleep · open settings',
+    run: 'Run',
+    envWeb: 'This browser supports speech recognition (Web Speech API) — tap 🎤 and speak, or just type.',
+    envFallback: 'This browser (incl. in-app browsers) does not support speech recognition, so it switched to typing or keyboard dictation automatically.',
+    heard: 'Heard: “{text}”',
+    typed: 'Command: “{text}”',
+    unknown: 'I don’t know the command “{text}”. Try: store app mode, web tool mode, search sleep, open settings, reset.',
+    examples: ['store app mode', 'web tool mode', 'search sleep', 'open settings', 'reset'],
+    errNotAllowed: 'No microphone permission — please type the command instead.',
+    errNoSpeech: 'I didn’t catch that. Please try again.',
+    errFailed: 'Speech recognition failed. Please type the command.',
+    toastStore: 'Moved to store app recommendations.',
+    toastWeb: 'Moved to web tools mode.',
+    toastStart: 'This is the check screen.',
+    toastResult: 'This is the picks screen.',
+    toastCatalog: 'This is the catalog.',
+    toastSaved: 'This is your saved shelf.',
+    toastSettings: 'Opened display settings.',
+    toastReset: 'Reset asks once more in a confirmation dialog.',
+    toastSearch: 'Showing {n} result(s) for “{word}”.',
+    toastSearchNone: 'Nothing matches “{word}”. Try another word.',
+    toastRun: 'Picked again for your needs.',
+    toastRunEmpty: 'Nothing matches the filters. Try widening them.'
+  },
   ax: { time: 'Time saved', money: 'Cost & income', learn: 'Learning', privacy: 'Privacy & security', fun: 'Fun & focus', mobile: 'Mobile-first' },
   axS: { time: 'Time', money: 'Cost', learn: 'Learn', privacy: 'Privacy', fun: 'Fun', mobile: 'Mobile' },
   axWhy: {
@@ -1556,6 +2016,13 @@ I18N.en = {
     trade: 'On the other hand, {axis} is weak at {v}.',
     short: 'You only need {axis} covered, and this is the one.',
     strength: 'Its strongest axis is {axis} at {p}.',
+    strength2: 'Another strong axis is {axis} at {p}.',
+    kw: 'It speaks directly to “{kw}” that you wrote.',
+    freeClean: 'Completely free with no ads — nothing to lose by starting.',
+    freeLow: 'Completely free — some screens show ads.',
+    paidOnce: 'Pay once and keep using it without subscriptions or ads.',
+    iapNoAds: 'Start free and unlock extras only when you need them. No ads.',
+    iapWithAds: 'Start free and unlock extras only when needed. The free version shows some ads.',
   },
   misc: {
     close: 'Close', copyOk: 'Copied', copyFail: 'Copy is blocked here.',
@@ -1602,14 +2069,119 @@ I18N.en = {
     tripcost: { n: 'Trip budget calculator', d: 'Puts exchange rates, flights, stays and food in one table inside your budget.', c: 'Rates and fares move — check again before you leave.' },
     healthlog: { n: 'Health log', d: 'Brief notes on sleep, weight and medication so changes become visible.', c: 'A log is reference, not diagnosis. See a doctor when you are ill.' }
   },
+  sapps: {
+    'sa-todoist': { n: 'Todoist', d: 'A to-do app that turns “meeting prep tomorrow at 3” into a date and repeat rule for you.', pro: 'Fast entry with solid repeats, labels and widgets — the busier your list, the more it helps.', con: 'The free plan limits active projects and reminders; Pro is a subscription.' },
+    'sa-ticktick': { n: 'TickTick', d: 'To-dos, calendar and a pomodoro timer combined in one productivity app.', pro: 'See tasks and schedule together and run a focus timer in the same app.', con: 'Calendar sync and widgets need the Premium subscription.' },
+    'sa-ms-todo': { n: 'Microsoft To Do', d: 'A free to-do app that syncs across devices with a Microsoft account.', pro: 'Completely free with no ads; My Day and step-by-step checklists stay tidy.', con: 'Fewer advanced repeat and project features, so heavy work management feels thin.' },
+    'sa-google-calendar': { n: 'Google Calendar', d: 'The basic calendar that shows the schedule and tasks from your Google account in one place.', pro: 'Free with no ads, and sharing across devices and people works smoothly.', con: 'It runs on a Google account, so review account and privacy settings yourself.' },
+    'sa-timetree': { n: 'TimeTree', d: 'A shared calendar you use together with friends, family or a team.', pro: 'One shared calendar for plans and deadlines, with chat alongside.', con: 'The free version shows some ads; removing ads and extra features are paid.' },
+    'sa-naver-calendar': { n: 'Naver Calendar', d: 'A Korean-style schedule app tied to your Naver account, mail and maps.', pro: 'Free with no ads; lunar dates, holidays and widgets fit Korean schedules.', con: 'Built around Naver services, so general cross-account sync is basic.' },
+    'sa-banksalad': { n: 'BankSalad', d: 'A budget app that links cards, accounts and insurance to show spending and assets at a glance.', pro: 'Completely free automatic spending categories, assets and insurance check-ups.', con: 'Needs financial data linking — check its privacy policy and the scope you link.' },
+    'sa-spendee': { n: 'Spendee', d: 'A clean manual budget app with budgets and shared wallets.', pro: 'Tidy entry screen plus multiple wallets and shared budgets.', con: 'Some core features such as budgets and shared wallets need Premium.' },
+    'sa-ynab': { n: 'YNAB', d: 'A budgeting app built on giving every unit of money a job before you spend it.', pro: 'Assigning income by purpose is powerful for curbing impulse spending.', con: 'Full use needs a separate subscription, and it takes time to learn.' },
+    'sa-myfitnesspal': { n: 'MyFitnessPal', d: 'The classic calorie and nutrient tracker for food.', pro: 'A huge food database lets you search and log what you ate quickly.', con: 'Barcode scan and detailed nutrients are Premium; the free version shows ads.' },
+    'sa-yazio': { n: 'Yazio', d: 'A calorie manager for food logging, fasting and weight records in one place.', pro: 'Simple meal logging and a fasting timer sit on one screen.', con: 'Many useful features need PRO, and the free version shows ads.' },
+    'sa-daylio': { n: 'Daylio', d: 'A mood diary that logs your mood and activities in two taps.', pro: 'Two taps a day is enough to keep it up, and it shows mood statistics.', con: 'Stats, backups and themes are paid, and it is not a medical diagnosis.' },
+    'sa-loop-habit': { n: 'Loop Habit Tracker', d: 'An open-source habit tracker with no ads and no payments (Android).', pro: 'Completely free and ad-free; open source and records stay on your device.', con: 'Android only, with no iPhone or PC sync.' },
+    'sa-sleepcycle': { n: 'Sleep Cycle', d: 'A sleep app that analyses sleep stages and wakes you during light sleep.', pro: 'Sleep graphs and a light-sleep alarm make mornings noticeably gentler.', con: 'Detailed analysis and long-term trends are Premium; the free version has ads. Not a medical diagnosis.' },
+    'sa-calm': { n: 'Calm', d: 'A mindfulness app gathering sleep stories, meditation and breathing.', pro: 'Plenty of bedtime stories and breathing guides, with a calm screen.', con: 'Most core content needs a subscription.' },
+    'sa-headspace': { n: 'Headspace', d: 'A meditation app with short guided sessions and sleep sounds in courses.', pro: 'Beginner courses are easy to follow for first-timers.', con: 'The free trial is short and most meditation and sleep content is subscription-only.' },
+    'sa-ankidroid': { n: 'AnkiDroid', d: 'Spaced-repetition flashcards on Android.', pro: 'Completely free with no ads; open source and the most proven way to memorise for exams.', con: 'Android only, and creating cards and settings can feel odd at first.' },
+    'sa-ankimobile': { n: 'AnkiMobile', d: 'The official Anki flashcard app for iPhone and iPad — one payment, keep it.', pro: 'The same spaced-repetition engine on iPhone and iPad with no ads or subscription.', con: 'A paid app (one-time) and card creation or sync settings can feel odd at first.' },
+    'sa-quizlet': { n: 'Quizlet', d: 'A study app where you search ready-made flashcard sets and start memorising.', pro: 'Plenty of ready sets for English, Japanese and more — search and start right away.', con: 'Free has ads; offline use and some study modes need Plus.' },
+    'sa-khanacademy': { n: 'Khan Academy', d: 'A non-profit education app to learn maths, science and economics for free.', pro: 'Completely free and ad-free, with well-structured concept lessons and practice.', con: 'Korean content focuses on maths and science, so it does not directly cover trade certificates.' },
+    'sa-photomath': { n: 'Photomath', d: 'Photograph a maths problem and see the step-by-step solution.', pro: 'Step-by-step working helps you understand why, not just the answer.', con: 'Maths-focused, so it does not suit certificate memorising; detailed steps need Plus.' },
+    'sa-duolingo': { n: 'Duolingo', d: 'Learn a language in five playful minutes a day.', pro: 'Short lessons and reminders make it easy to keep Japanese or English going.', con: 'Free has ads, and real travel conversation can feel thin beyond the basics.' },
+    'sa-papago': { n: 'Papago', d: 'Naver’s translation, conversation and photo-translation app — strong between Korean and Japanese.', pro: 'Good Korean↔Japanese quality and simple offline translation.', con: 'Some screens show ads, and formal interpretation is a separate paid Plus plan.' },
+    'sa-google-translate': { n: 'Google Translate', d: 'A free app translating 100+ languages by text, camera and voice.', pro: 'Completely free with no ads; camera and conversation modes are handy while travelling.', con: 'For critical translations, check the original and official spelling.' },
+    'sa-google-photos': { n: 'Google Photos', d: 'Google’s photo app that backs up, searches and organises your pictures.', pro: 'Free backup, search and tidying — photos survive a new phone.', con: 'Storage beyond 15 GB needs a paid Google One plan. Check sync settings before uploading.' },
+    'sa-snapseed': { n: 'Snapseed', d: 'Google’s free photo-editing app with no ads or payments.', pro: 'Completely free and ad-free; swipe for precise brightness and colour edits.', con: 'Focused on photo editing — no video editing or AI generation.' },
+    'sa-capcut': { n: 'CapCut', d: 'Edit short videos quickly with auto captions and templates.', pro: 'Lots of free templates and caption tools make results tidy even for beginners.', con: 'Some effects and exports are paid and ads may appear. Overseas service — check its terms.' },
+    'sa-bitwarden': { n: 'Bitwarden', d: 'A password manager that stores and autofills a different password for every site.', pro: 'Core features are completely free and ad-free; open source with public security review.', con: 'Losing the master password is hard to recover from; advanced features are a cheap subscription.' },
+    'sa-adobe-scan': { n: 'Adobe Scan', d: 'Scan paper or a whiteboard, recognise the text (OCR) and save it as PDF.', pro: 'It auto-corrects and recognises text, which is great for sorting study material.', con: 'OCR and multi-page saves are paid features, and an account sign-in is needed.' },
+    'sa-notion': { n: 'Notion', d: 'An all-in-one note app that merges memos, to-dos and tables on one page.', pro: 'Keep lecture notes, mistakes and plans on one page, synced across devices.', con: 'Team features and AI are paid plans, and the many features can overwhelm at first.' },
+    'sa-obsidian': { n: 'Obsidian', d: 'A knowledge app that stores your notes as Markdown files on your device.', pro: 'Free for personal use with no ads; notes stay as files you own, even offline.', con: 'Sync across devices is paid (Sync), and plugin settings can be hard for beginners.' },
+    'sa-goodnotes': { n: 'Goodnotes', d: 'Handwrite notes and annotate PDFs on iPad and tablets.', pro: 'Natural handwriting and PDF annotation make it strong for handwriting-based study.', con: 'The free version limits notebook count and most features need a subscription or purchase.' },
+    'sa-forest': { n: 'Forest', d: 'A focus timer that grows a tree while you stay focused — leaving the app wilts it.', pro: 'Visual rewards make it easier to put the phone down while studying.', con: 'Free to install but Pro is paid, and it does not forcibly lock other apps.' },
+    'sa-ypt': { n: 'YPT (Yeolpumta)', d: 'A Korean study timer that records study time and shows study groups and rankings.', pro: 'Study time is recorded automatically, and study groups keep you going together.', con: 'Some features need a pass, and comparing hours can tire you — keep your own pace.' },
+    'sa-ibispaint': { n: 'ibis Paint X', d: 'A free drawing app for anime-style art on phone and tablet.', pro: 'Plenty of free brushes, layers and time-lapse — enough to start drawing.', con: 'The free version has ads; advanced features and ad removal are a paid plan.' },
+    'sa-procreate': { n: 'Procreate', d: 'The signature paid drawing app for iPad — pay once and keep it.', pro: 'One payment, no ads or subscriptions, with brushes, layers and animation.', con: 'A paid iPad-only app, so it is no use if you only have an iPhone.' }
+  },
   note: 'PickFit is a reference tool that ranks programs by comparing six needs with each program’s strengths. A recommendation is not an answer, and the final choice and responsibility for what you use rest with you. Input, results and your candidates are stored only in this browser and never sent to a server'
 };
 
-/* 픽핏 — 日本語 */
+/* PickFit — 日本語 */
 I18N.ja = {
   feedback: { btn: 'ご意見を送る', note: '匿名の Google フォーム · ログイン・メール収集なし', aria: '匿名の Google フォームでご意見を送る（新しいタブで開きます）' },
   app: 'PickFit', sub: 'ニーズ → TOP 3',
-  nav: { start: '診断', result: '結果', catalog: '一覧', saved: '保存' },
+  nav: { start: '診断', result: '結果', catalog: '一覧', saved: '保存', store: 'ストア' },
+  scat: { productivity: '生産性・ToDo', schedule: '予定・カレンダー', budget: '家計簿・消費', health: '健康・習慣', sleep: '睡眠・マインド', study: '学習・暗記', language: '語学・翻訳', photo: '写真・動画', utility: 'ユーティリティ', notes: 'メモ・ノート', focus: '集中・勉強', drawing: 'お絵かき・創作' },
+  store: {
+    kicker: 'MODE · STORE APPS',
+    h2: 'ストアの人気アプリおすすめ',
+    lede: 'App Store・Google Playからすぐ入れられる実在のアプリ36本を、同じ6つのニーズ軸で測って、いまのあなたに合う3本を選びます。',
+    asof: '基準日 2026-12-19 · 料金・評価・機能はストアで随時変わることがあります。',
+    filterDevice: '端末',
+    dev: { both: '両方', ios: 'iPhone', android: 'Android' },
+    filterPay: '料金・広告',
+    pay: { all: 'すべて', free: '完全無料', adlite: '広告なし・少なめ', iap: 'アプリ内課金あり' },
+    payHint: { free: 'サブスク・課金なしで無料', adlite: '広告がない、または少ない', iap: '無料＋サブスク・有料購入を含む' },
+    filterCat: '目的',
+    catAll: 'すべて',
+    searchPh: 'アプリ名・キーワードで探す（例：睡眠、家計簿）',
+    go: 'ニーズに合わせてストアアプリを選ぶ',
+    linked: 'ニーズ指紋と連動中 · {code}',
+    notLinked: '先に診断すると、あなたのニーズに合わせてより正確になります。',
+    toStart: '診断へ',
+    resKicker: 'STORE · TOP 3',
+    resH2: 'いまストアで選ぶ3本',
+    why1: 'ほかのアプリより、いまのあなたに合う理由（1位）',
+    whyN: 'この順位になった理由',
+    pro: 'メリット',
+    con: '注意・デメリット',
+    costTag: { free: '完全無料', iap: 'アプリ内課金あり', paid: '有料アプリ' },
+    adsTag: { none: '広告なし', low: '広告少なめ' },
+    openIos: 'App Storeで見る',
+    openAndroid: 'Google Playで見る',
+    listH: 'ストアアプリ一覧',
+    listCount: '{n}件',
+    empty: '条件に合うストアアプリがありません。フィルターを広げるか、検索語を変えてみてください。',
+    iosOnly: 'iPhone・iPad専用',
+    androidOnly: 'Android専用',
+    detail: '詳細',
+    copy: 'コピー',
+    save: '保存',
+    note: '料金区分（完全無料・アプリ内課金・有料アプリ）と広告の有無は、基準日 2026-12-19 に公開されていたストア情報をもとに整理した参考値で、実際の料金・評価・機能はアプリの更新により変わる場合があります。インストール前にストアの最新情報とプライバシーポリシーを必ずご確認ください。PickFit はどのアプリ制作会社とも関係のない独立したツールで、アプリ名・商標はそれぞれの権利者に帰属します。'
+  },
+  voice: {
+    barLabel: '音声・コマンド',
+    mic: '音声コマンドを話す',
+    micStop: '聞き取り中…タップで停止',
+    micFallback: 'コマンド入力',
+    ph: 'コマンド：ストアアプリモード · ウェブツールモード · 検索 睡眠 · 設定を開く',
+    run: '実行',
+    envWeb: 'このブラウザは音声認識（Web Speech API）に対応しています。🎤を押して話すか、入力しても使えます。',
+    envFallback: 'このブラウザ（アプリ内ブラウザなど）は音声認識に対応していないため、入力・キーボードの音声入力に自動で切り替えました。',
+    heard: '聞こえた言葉：「{text}」',
+    typed: '入力したコマンド：「{text}」',
+    unknown: '「{text}」というコマンドはわかりません。例：ストアアプリモード、ウェブツールモード、検索 睡眠、設定を開く、リセット。',
+    examples: ['ストアアプリモード', 'ウェブツールモード', '検索 睡眠', '設定を開く', 'リセット'],
+    errNotAllowed: 'マイクの権限がないため、コマンド入力に切り替えてください。',
+    errNoSpeech: 'うまく聞き取れませんでした。もう一度話してみてください。',
+    errFailed: '音声認識ができませんでした。コマンド入力をご利用ください。',
+    toastStore: 'ストアアプリのおすすめモードに移動しました。',
+    toastWeb: 'ウェブツールモードに移動しました。',
+    toastStart: '診断画面です。',
+    toastResult: '結果画面です。',
+    toastCatalog: '一覧画面です。',
+    toastSaved: '保存棚です。',
+    toastSettings: '画面設定を開きました。',
+    toastReset: 'リセットは確認ダイアログでもう一度確認します。',
+    toastSearch: '「{word}」の検索結果 {n}件を表示します。',
+    toastSearchNone: '「{word}」に合う項目がありません。別の言葉で探してみてください。',
+    toastRun: 'ニーズに合わせて選び直しました。',
+    toastRunEmpty: '条件に合う項目がありません。フィルターを広げてみてください。'
+  },
   ax: { time: '時短', money: '費用・収入', learn: '学習', privacy: '保護・プライバシー', fun: '楽しさ・集中', mobile: 'スマホ完結' },
   axS: { time: '時短', money: '費用', learn: '学習', privacy: '保護', fun: '楽しさ', mobile: 'スマホ' },
   axWhy: {
@@ -1726,6 +2298,13 @@ I18N.ja = {
     trade: 'ただし{axis}は{v}点で弱めです。',
     short: '{axis}だけ満たせばよく、これがその担当です。',
     strength: 'この道具の最も強い軸は{axis}（{p}点）です。',
+    strength2: 'もう一つの強みは{axis}（{p}点）です。',
+    kw: '書いてくださった「{kw}」にぴったり寄り添うアプリです。',
+    freeClean: '完全無料（広告なし）だから、気軽に始められます。',
+    freeLow: '完全無料で気軽に始められます。一部の画面には広告があります。',
+    paidOnce: '一度購入すれば、サブスク・広告なしでずっと使えます。',
+    iapNoAds: '無料で始めて、必要な機能だけ有料で開けます。広告はありません。',
+    iapWithAds: '無料で始めて、必要な機能だけ有料で開けます。無料版には一部広告があります。',
   },
   misc: {
     close: '閉じる', copyOk: 'コピーしました', copyFail: 'コピーがブロックされています。',
@@ -1772,14 +2351,119 @@ I18N.ja = {
     tripcost: { n: '旅行予算の計算機', d: '為替・航空券・宿・食費を1つの表に置き、予算内で配分します。', c: '為替と料金は動きます。出発前にもう一度確認を。' },
     healthlog: { n: '健康記録アプリ', d: '睡眠・体重・服薬を短く残し、変化を目で見えるようにします。', c: '記録は参考で診断ではありません。具合が悪ければ病院へ。' }
   },
+  sapps: {
+    'sa-todoist': { n: 'Todoist', d: '「明日3時に会議準備」と書くだけで日付と繰り返しを整理してくれるToDoアプリ。', pro: '入力が速く、繰り返し・ラベル・ウィジェットが充実。タスクが多いほど力を発揮します。', con: '無料プランはプロジェクト数やリマインダーに制限があり、Proはサブスクです。' },
+    'sa-ticktick': { n: 'TickTick', d: 'ToDo・カレンダー・ポモドーロタイマーを1本にまとめた生産性アプリ。', pro: 'タスクと予定を同じ画面で見ながら集中タイマーも使えます。', con: 'カレンダー連携やウィジェットなど一部機能はPremiumが必要です。' },
+    'sa-ms-todo': { n: 'Microsoft To Do', d: 'Microsoftアカウントで端末間を同期する無料のToDoアプリ。', pro: '完全無料・広告なし。今日のタスク（My Day）と段階チェックがすっきりしています。', con: '高度な繰り返しやプロジェクト機能は少なめで、複雑な仕事管理には物足りません。' },
+    'sa-google-calendar': { n: 'Googleカレンダー', d: 'Googleアカウントの予定とタスクを一か所で見る基本カレンダー。', pro: '無料・広告なしで、複数端末や共有カレンダーの同期がスムーズです。', con: 'Googleアカウントが前提なので、アカウント管理とプライバシー設定は自分で確認を。' },
+    'sa-timetree': { n: 'TimeTree', d: '友人・家族・チームとカレンダーを共有するアプリ。', pro: '共有カレンダー1つで予定と締め切りを一緒に確認し、チャットもできます。', con: '無料版は一部に広告が表示され、広告非表示や追加機能は有料です。' },
+    'sa-naver-calendar': { n: 'NAVERカレンダー', d: 'NAVERアカウント・メール・地図とつながる韓国向け予定アプリ。', pro: '無料・広告なし。旧暦・祝日・記念日やウィジェットが韓国の予定に合っています。', con: 'NAVERサービスとの連携が前提で、他アカウントとの同期は簡素です。' },
+    'sa-banksalad': { n: 'BankSalad', d: 'カード・口座・保険をつないで消費と資産を一目で見る家計簿。', pro: '完全無料でカード消費の分類・資産・保険の点検まで自動で表示します。', con: '金融情報の連携が必要なので、プライバシーポリシーと連携範囲を必ず確認を。' },
+    'sa-spendee': { n: 'Spendee', d: '自分で入力するすっきりした手入力家計簿。予算と共有財布に対応。', pro: '見やすい入力画面と複数財布・共有予算が便利です。', con: '予算や共有財布など主要機能の一部はPremiumサブスクです。' },
+    'sa-ynab': { n: 'YNAB', d: '「使う前に残りのお金へ役割を決める」方式の予算管理アプリ。', pro: '収入を目的別に配分する方式で、衝動買いを減らす力が強いです。', con: '本格利用には別のサブスクが必要で、慣れるまで時間がかかります。' },
+    'sa-myfitnesspal': { n: 'MyFitnessPal', d: '食べ物のカロリー・栄養素を記録する定番ダイエットアプリ。', pro: '食品データベースが膨大で、食べたものを検索して素早く記録できます。', con: 'バーコード読み取りや栄養詳細などはPremium、無料版には広告があります。' },
+    'sa-yazio': { n: 'Yazio', d: '食事・断食・体重の記録を一か所でするカロリー管理アプリ。', pro: 'シンプルな食事記録と断食タイマーが同じ画面にまとまっています。', con: 'よく使う機能はPROサブスクが必要で、無料版には広告があります。' },
+    'sa-daylio': { n: 'Daylio', d: '気分と行動を2タップで記録する感情日記。', pro: '1日2タップで続けやすく、気分の統計を見せてくれます。', con: '統計・バックアップ・テーマなど一部は有料で、医学的診断ではありません。' },
+    'sa-loop-habit': { n: 'Loop Habit Tracker', d: '広告も課金もないオープンソースの習慣記録アプリ（Android）。', pro: '完全無料・広告なし。オープンソースで記録は端末内にとどまります。', con: 'Android専用で、iPhoneやPCとの同期はできません。' },
+    'sa-sleepcycle': { n: 'Sleep Cycle', d: '睡眠段階を分析し、浅い眠りのタイミングで起こす睡眠アプリ。', pro: '睡眠グラフと浅い眠りのアラームで、朝の目覚めがぐっと楽になります。', con: '詳しい分析や長期統計はPremium、無料版には広告があります。医学的診断ではありません。' },
+    'sa-calm': { n: 'Calm', d: '睡眠ストーリー・瞑想・呼吸をまとめたマインドフルネスアプリ。', pro: '寝る前の睡眠ストーリーと呼吸ガイドが豊富で、画面も落ち着きます。', con: '中心となるコンテンツの多くはサブスクが必要です。' },
+    'sa-headspace': { n: 'Headspace', d: '短い瞑想と睡眠サウンドをコース形式で案内する瞑想アプリ。', pro: '初めての人でも真似しやすい入門コースがよく整っています。', con: '無料体験は短く、瞑想・睡眠コンテンツの多くはサブスクです。' },
+    'sa-ankidroid': { n: 'AnkiDroid', d: '間隔反復（spaced repetition）暗記カードを使うAndroid用アプリ。', pro: '完全無料・広告なし。オープンソースで、試験暗記に実証された方式です。', con: 'Android専用で、カード作成や設定は最初は戸惑うかもしれません。' },
+    'sa-ankimobile': { n: 'AnkiMobile', d: 'Anki公式のiPhone・iPad用暗記カードアプリ。買い切りで使い続けられます。', pro: '同じ間隔反復エンジンをiPhone・iPadで広告・サブスクなしで使えます。', con: '有料アプリ（買い切り）で、カード作成や同期設定は最初は戸惑うかもしれません。' },
+    'sa-quizlet': { n: 'Quizlet', d: '他人が作った単語カードセットを検索してすぐ暗記できる学習アプリ。', pro: '英語・日本語などの既成セットが多く、検索してすぐ覚え始められます。', con: '無料版には広告があり、オフライン利用や一部学習モードはPlusサブスクです。' },
+    'sa-khanacademy': { n: 'Khan Academy', d: '数学・科学・経済を無料で学べる非営利の教育アプリ。', pro: '完全無料・広告なし。基礎概念の講義と練習問題が体系的です。', con: '韓国語コンテンツは数学・科学中心で、電気技能士のような資格対策には直接合いません。' },
+    'sa-photomath': { n: 'Photomath', d: '数学の問題をカメラで撮ると、段階ごとの解き方を見せてくれるアプリ。', pro: '解き方を段階的に見せてくれるので「なぜそうなるか」の理解に役立ちます。', con: '数学中心なので資格の暗記には合わず、詳しい解法など一部はPlusサブスクです。' },
+    'sa-duolingo': { n: 'Duolingo', d: '1日5分、ゲーム感覚で外国語を覚える語学学習アプリ。', pro: '短いレッスンと通知で、日本語や英語を無理なく積み上げられます。', con: '無料版には広告があり、初級以降の実践的な旅行会話は不足しがちです。' },
+    'sa-papago': { n: 'Papago', d: 'NAVERの翻訳・会話・写真翻訳アプリ。韓国語と日本語に強いです。', pro: '韓国語↔日本語の翻訳品質が良く、オフラインの簡単な翻訳もあります。', con: '一部画面に広告があり、本格的な通訳は有料のPlusが別にあります。' },
+    'sa-google-translate': { n: 'Google翻訳', d: '100以上の言語を文字・カメラ・音声で翻訳する無料アプリ。', pro: '完全無料・広告なし。カメラや会話翻訳は旅行でそのまま使えて便利です。', con: '正確な翻訳が必要なときは原文と公式表記を確認してください。' },
+    'sa-google-photos': { n: 'Googleフォト', d: '写真を自動バックアップし、検索・整理してくれるGoogleの写真アプリ。', pro: '無料でバックアップ・検索・整理ができ、機種変更しても写真が残ります。', con: '15GBを超える保存容量はGoogle Oneの有料サブスクです。同期設定を確認してから使いましょう。' },
+    'sa-snapseed': { n: 'Snapseed', d: '無料で使えるGoogleの写真補正アプリ。広告も課金もありません。', pro: '完全無料・広告なし。指でスワイプして明るさや色を細かく補正できます。', con: '補正に特化しているので、動画編集やAI生成はありません。' },
+    'sa-capcut': { n: 'CapCut', d: '自動字幕とテンプレートでショート動画を手早く編集するアプリ。', pro: '無料で使えるテンプレートや字幕機能が多く、初心者でも仕上がりがきれいです。', con: '一部の効果や書き出しは有料で、広告が出る場合があります。海外サービスのため規約を確認を。' },
+    'sa-bitwarden': { n: 'Bitwarden', d: 'サイトごとに違うパスワードを一か所で保存・自動入力する無料の管理アプリ。', pro: '基本機能は完全無料・広告なし。オープンソースでセキュリティ検証が公開されています。', con: 'マスターパスワードを忘れると復旧が難しく、上位機能は安価な有料サブスクです。' },
+    'sa-adobe-scan': { n: 'Adobe Scan', d: '紙や黒板を撮って文字認識（OCR）し、PDFで保存するスキャンアプリ。', pro: '撮るだけで自動補正と文字認識までしてくれて、試験資料の整理に便利です。', con: '文字認識や複数ページ保存などは有料サブスクで、アカウントのログインが必要です。' },
+    'sa-notion': { n: 'Notion', d: 'メモ・ToDo・表を1ページにまとめるオールインワンのノートアプリ。', pro: '講義ノート・間違い・計画を1ページに整理し、端末間で同期できます。', con: 'チーム機能やAIなどは有料サブスクで、機能が多く最初は戸惑いがちです。' },
+    'sa-obsidian': { n: 'Obsidian', d: 'ノートをMarkdownファイルとして端末に保存する知識管理アプリ。', pro: '個人利用は無料・広告なし。ノートがファイルとして残り、ネットなしでも自分だけのものに。', con: '端末間の同期は有料（Sync）で、プラグイン設定は初心者には難しいかもしれません。' },
+    'sa-goodnotes': { n: 'Goodnotes', d: 'iPad・タブレットで手書きし、PDFに書き込むノートアプリ。', pro: '手書きとPDFへの書き込みが自然で、筆記中心の勉強に強いです。', con: '無料版はノート数などに制限があり、多くの機能はサブスク（または購入）が必要です。' },
+    'sa-forest': { n: 'Forest', d: '集中している間、木を育てる集中タイマー。アプリを離れると木が枯れます。', pro: '見えるごほうびがあるので、勉強中にスマホを手放しやすいです。', con: '無料ダウンロードでも有料Proが必要で、アプリを強制的にロックするわけではありません。' },
+    'sa-ypt': { n: 'YPT（Yeolpumta）', d: '勉強時間を測り、スタディグループと順位を一緒に見る韓国発の勉強タイマー。', pro: '勉強時間が自動で記録され、スタディグループで一緒に勉強を続けやすいです。', con: '一部機能は利用券が必要で、時間の比較で疲れることも。自分のペースを守りましょう。' },
+    'sa-ibispaint': { n: 'ibis Paint X', d: 'スマホ・タブレットでアニメ風の絵を描く無料のドローイングアプリ。', pro: '無料で機能が多く、ブラシ・レイヤー・タイムラプスもあり、絵の入門に十分です。', con: '無料版には広告があり、上位機能や広告非表示は有料プランです。' },
+    'sa-procreate': { n: 'Procreate', d: 'iPadで使う定番の有料ドローイングアプリ。買い切りで使い続けられます。', pro: '1回の購入で、広告・サブスクなしにブラシ・レイヤー・アニメーション機能を使えます。', con: 'iPad専用の有料アプリ（買い切り）なので、iPhoneだけでは使えません。' }
+  },
   note: 'PickFitはニーズ6軸と各プログラムの強みを比べて順位を出す参考ツールです。おすすめは正解ではなく、どれを使うかの最終判断と責任は利用者ご自身にあります。入力・結果・候補はこのブラウザにだけ保存され、サーバーには送信されません'
 };
 
-/* 픽핏 — 中文 */
+/* PickFit — 中文 */
 I18N.zh = {
   feedback: { btn: '发送意见', note: '匿名 Google 表单 · 不收集登录信息或邮箱', aria: '通过匿名 Google 表单发送意见（在新标签页打开）' },
   app: 'PickFit', sub: '需求 → TOP 3',
-  nav: { start: '诊断', result: '结果', catalog: '清单', saved: '收藏' },
+  nav: { start: '诊断', result: '结果', catalog: '清单', saved: '收藏', store: '商店' },
+  scat: { productivity: '生产力·待办', schedule: '日程·日历', budget: '记账·消费', health: '健康·习惯', sleep: '睡眠·正念', study: '学习·记忆', language: '语言·翻译', photo: '照片·视频', utility: '实用工具', notes: '笔记·知识', focus: '专注·学习计时', drawing: '绘画·创作' },
+  store: {
+    kicker: 'MODE · STORE APPS',
+    h2: '商店热门应用推荐',
+    lede: '从 App Store、Google Play 就能直接下载的 36 款真实应用，用同样的六个需求轴来衡量，为你挑出现在最合适的三款。',
+    asof: '基准日 2026-12-19 · 资费、评分与功能可能随时在商店变动。',
+    filterDevice: '我的设备',
+    dev: { both: '两者', ios: 'iPhone', android: 'Android' },
+    filterPay: '资费·广告',
+    pay: { all: '全部', free: '完全免费', adlite: '无广告·广告少', iap: '含应用内购买' },
+    payHint: { free: '免费、无需订阅', adlite: '无广告或广告很少', iap: '免费＋订阅·付费购买' },
+    filterCat: '目的',
+    catAll: '全部',
+    searchPh: '按应用名或关键词搜索（例：睡眠、记账）',
+    go: '按我的需求挑选商店应用',
+    linked: '已联动你的需求指纹 · {code}',
+    notLinked: '先做个诊断，会按你的需求选得更准。',
+    toStart: '去诊断',
+    resKicker: 'STORE · TOP 3',
+    resH2: '现在从商店挑这三款',
+    why1: '为什么它比其他应用更适合现在的你（第1名）',
+    whyN: '排到这个位置的理由',
+    pro: '优点',
+    con: '注意·缺点',
+    costTag: { free: '完全免费', iap: '含应用内购买', paid: '付费应用' },
+    adsTag: { none: '无广告', low: '广告较少' },
+    openIos: '在 App Store 查看',
+    openAndroid: '在 Google Play 查看',
+    listH: '全部商店应用',
+    listCount: '{n}款',
+    empty: '没有符合条件的商店应用。放宽筛选或换个搜索词试试。',
+    iosOnly: '仅限 iPhone·iPad',
+    androidOnly: '仅限 Android',
+    detail: '详情',
+    copy: '复制',
+    save: '保存',
+    note: '资费类别（完全免费·应用内购买·付费应用）和广告情况是根据基准日 2026-12-19 公开的商店信息整理的参考标签，实际资费、评分与功能可能随应用更新而变化。安装前请务必确认商店最新信息和隐私政策。PickFit 与任何应用开发者均无关，是独立工具；应用名称与商标归各自权利人所有。'
+  },
+  voice: {
+    barLabel: '语音·命令',
+    mic: '说语音命令',
+    micStop: '正在听…点按停止',
+    micFallback: '输入命令',
+    ph: '命令：商店应用模式 · 网页工具模式 · 搜索 睡眠 · 打开设置',
+    run: '执行',
+    envWeb: '此浏览器支持语音识别（Web Speech API）——点 🎤 说话，也可以直接输入。',
+    envFallback: '此浏览器（含应用内浏览器等）不支持语音识别，已自动切换为输入或键盘听写。',
+    heard: '听到的话：“{text}”',
+    typed: '输入的命令：“{text}”',
+    unknown: '听不懂命令“{text}”。例如：商店应用模式、网页工具模式、搜索 睡眠、打开设置、重置。',
+    examples: ['商店应用模式', '网页工具模式', '搜索 睡眠', '打开设置', '重置'],
+    errNotAllowed: '没有麦克风权限，请改用命令输入。',
+    errNoSpeech: '没听清，请再说一遍。',
+    errFailed: '语音识别失败，请使用命令输入。',
+    toastStore: '已进入商店应用推荐模式。',
+    toastWeb: '已进入网页工具模式。',
+    toastStart: '这是诊断页。',
+    toastResult: '这是结果页。',
+    toastCatalog: '这是清单页。',
+    toastSaved: '这是收藏页。',
+    toastSettings: '已打开画面设置。',
+    toastReset: '重置会在确认框中再问一次。',
+    toastSearch: '显示“{word}”的 {n} 条结果。',
+    toastSearchNone: '没有匹配“{word}”的项目，换个词试试。',
+    toastRun: '已按你的需求重新挑选。',
+    toastRunEmpty: '没有符合条件的项目，放宽筛选试试。'
+  },
   ax: { time: '省时', money: '花费·收益', learn: '学习', privacy: '安全·隐私', fun: '趣味·专注', mobile: '手机即用' },
   axS: { time: '省时', money: '花费', learn: '学习', privacy: '隐私', fun: '趣味', mobile: '手机' },
   axWhy: {
@@ -1896,6 +2580,13 @@ I18N.zh = {
     trade: '不过{axis}这一项只有 {v} 分，偏弱。',
     short: '你只需要补上{axis}，而它就是负责这个的。',
     strength: '这个工具最强的一项是{axis}（{p}分）。',
+    strength2: '另一项强项是{axis}（{p}分）。',
+    kw: '正好贴合你写的“{kw}”。',
+    freeClean: '完全免费且无广告，开始起来没有负担。',
+    freeLow: '完全免费，轻松开始；部分页面有广告。',
+    paidOnce: '一次购买，就能无订阅、无广告地一直使用。',
+    iapNoAds: '可免费开始，需要的功能再付费解锁。没有广告。',
+    iapWithAds: '可免费开始，需要的功能再付费解锁。免费版有部分广告。',
   },
   misc: {
     close: '关闭', copyOk: '已复制', copyFail: '这里禁止自动复制。',
@@ -1941,6 +2632,44 @@ I18N.zh = {
     backup: { n: '照片·文件备份工具', d: '自动留下即使设备丢失也还在的副本。', c: '能恢复才算备份，请试一次恢复。' },
     tripcost: { n: '旅行预算计算器', d: '把汇率、机票、住宿、餐费放在一张表里按预算分配。', c: '汇率和票价常变，出发前再确认一次。' },
     healthlog: { n: '健康记录应用', d: '简短记下睡眠、体重、用药，让变化看得见。', c: '记录只是参考不是诊断，不舒服请去医院。' }
+  },
+  sapps: {
+    'sa-todoist': { n: 'Todoist', d: '写下“明天下午3点准备会议”就能自动拆出日期和重复规则的待办应用。', pro: '输入快，重复、标签和小组件都很齐全，待办越多越能发挥力量。', con: '免费版对进行中的项目和提醒数量有限制，Pro 需要订阅。' },
+    'sa-ticktick': { n: 'TickTick', d: '把待办、日历和番茄钟合在一个应用里的效率工具。', pro: '待办和日程在同一界面查看，还能直接用专注计时器。', con: '日历同步、小组件等部分功能需要 Premium 订阅。' },
+    'sa-ms-todo': { n: 'Microsoft To Do', d: '用微软账号在多设备间同步的免费待办应用。', pro: '完全免费且无广告，今日待办（My Day）和分步清单很清爽。', con: '高级重复和项目功能偏少，复杂的工作管理会显得单薄。' },
+    'sa-google-calendar': { n: 'Google 日历', d: '在一个地方查看谷歌账号日程和待办的基础日历。', pro: '免费无广告，多设备与共享日历同步很顺畅。', con: '依赖谷歌账号，账号管理与隐私设置需要自己确认。' },
+    'sa-timetree': { n: 'TimeTree', d: '和朋友、家人或团队一起用的共享日历。', pro: '一个共享日历就能一起看约见和截止日期，还能聊天。', con: '免费版会显示部分广告，去广告和高级功能需要付费。' },
+    'sa-naver-calendar': { n: 'Naver 日历', d: '与 Naver 账号、邮件和地图相连的韩式日程应用。', pro: '免费无广告，农历、节假日和小组件都贴合韩国日程。', con: '以 Naver 服务联动为前提，与其他账号的同步较简单。' },
+    'sa-banksalad': { n: 'BankSalad', d: '关联银行卡、账户和保险，一眼看清消费与资产的记账应用。', pro: '完全免费，自动展示消费分类、资产和保险体检。', con: '需要关联金融信息，务必查看隐私政策和授权范围。' },
+    'sa-spendee': { n: 'Spendee', d: '手动输入的清爽记账应用，支持预算和共享钱包。', pro: '输入界面干净，多个钱包和共享预算很方便。', con: '预算和共享钱包等部分核心功能需要 Premium 订阅。' },
+    'sa-ynab': { n: 'YNAB', d: '“先给每一笔钱分配好用途”的预算管理应用。', pro: '按目的分配收入的方式，对减少冲动消费很有力。', con: '正式使用需要另行订阅，上手也要花些时间。' },
+    'sa-myfitnesspal': { n: 'MyFitnessPal', d: '记录食物热量和营养素的老牌减肥应用。', pro: '食物数据库庞大，搜索刚吃的东西就能快速记录。', con: '条码扫描和营养详情等属于 Premium，免费版有广告。' },
+    'sa-yazio': { n: 'Yazio', d: '把饮食、断食和体重记录集中在一起的卡路里管理应用。', pro: '简单的饮食记录和断食计时器集中在同一界面。', con: '常用功能需要 PRO 订阅，免费版有广告。' },
+    'sa-daylio': { n: 'Daylio', d: '两次点按就能记录心情和活动的心情日记。', pro: '一天两下就能坚持，还会显示心情统计。', con: '统计、备份和主题等部分功能付费，且不是医学诊断。' },
+    'sa-loop-habit': { n: 'Loop Habit Tracker', d: '无广告、无付费的开源习惯记录应用（Android）。', pro: '完全免费且无广告，开源且记录只留在设备里。', con: '仅限 Android，不支持 iPhone 或电脑同步。' },
+    'sa-sleepcycle': { n: 'Sleep Cycle', d: '分析睡眠阶段，在浅睡时叫醒你的睡眠应用。', pro: '睡眠曲线与浅睡闹钟让早晨起床轻松许多。', con: '详细分析和长期统计属于 Premium，免费版有广告；不是医学诊断。' },
+    'sa-calm': { n: 'Calm', d: '集睡眠故事、冥想和呼吸练习于一体的正念应用。', pro: '睡前故事和呼吸引导很丰富，界面也很安静。', con: '大部分核心内容需要订阅。' },
+    'sa-headspace': { n: 'Headspace', d: '以课程形式带你做短冥想和睡眠声音的冥想应用。', pro: '入门课程编排得好，第一次尝试的人也能跟着做。', con: '免费体验较短，大多数冥想和睡眠内容需要订阅。' },
+    'sa-ankidroid': { n: 'AnkiDroid', d: '使用间隔重复（spaced repetition）记忆卡的 Android 应用。', pro: '完全免费且无广告，开源，是考试背诵中经过验证的方法。', con: '仅限 Android，制卡和设置在起初可能有些陌生。' },
+    'sa-ankimobile': { n: 'AnkiMobile', d: 'Anki 官方 iPhone、iPad 记忆卡应用，一次购买可一直使用。', pro: '同样的间隔重复引擎，在 iPhone、iPad 上无广告、无订阅。', con: '付费应用（一次性购买），制卡和同步设置在起初可能有些陌生。' },
+    'sa-quizlet': { n: 'Quizlet', d: '搜索他人制作的单词卡集合就能马上背诵的学习应用。', pro: '英语、日语等现成卡片集很多，搜到就能开始背。', con: '免费版有广告，离线使用和部分学习模式需要 Plus 订阅。' },
+    'sa-khanacademy': { n: 'Khan Academy', d: '免费学习数学、科学和经济的非营利教育应用。', pro: '完全免费且无广告，基础概念课程和练习编排系统。', con: '中文内容偏重数学和科学，与电工证之类的资格备考并不直接对口。' },
+    'sa-photomath': { n: 'Photomath', d: '用相机拍下数学题就能看到分步解法的应用。', pro: '分步展示解题过程，帮助理解“为什么”而不只是答案。', con: '偏重数学，不适合资格证背诵，详细解法等部分功能需要 Plus 订阅。' },
+    'sa-duolingo': { n: 'Duolingo', d: '每天五分钟像玩游戏一样学外语的语言学习应用。', pro: '短课程加提醒，适合把日语、英语一点点积累起来。', con: '免费版有广告，入门之后的实际旅行会话可能不够。' },
+    'sa-papago': { n: 'Papago', d: 'Naver 的翻译、对话和拍照翻译应用，韩语↔日语很擅长。', pro: '韩语↔日语翻译质量好，还有简单的离线翻译。', con: '部分界面有广告，正式口译另有付费的 Plus。' },
+    'sa-google-translate': { n: 'Google 翻译', d: '用文字、相机和语音翻译 100 多种语言的免费应用。', pro: '完全免费且无广告，相机和对话翻译在旅行时随取随用。', con: '需要精确翻译时，请核对原文和官方写法。' },
+    'sa-google-photos': { n: 'Google 相册', d: '自动备份、搜索和整理照片的谷歌相册应用。', pro: '免费备份、搜索和整理，换手机照片也还在。', con: '超过 15GB 的存储空间需要 Google One 付费订阅，上传前先确认同步设置。' },
+    'sa-snapseed': { n: 'Snapseed', d: '免费使用的谷歌修图应用，没有广告，也没有付费。', pro: '完全免费且无广告，手指滑动就能精细调整亮度和色彩。', con: '专注修图，没有视频剪辑或 AI 生成功能。' },
+    'sa-capcut': { n: 'CapCut', d: '用自动字幕和模板快速剪辑短视频的应用。', pro: '可免费使用的模板和字幕功能很多，新手也能做得干净。', con: '部分特效和导出功能付费，可能出现广告。属海外服务，请确认条款。' },
+    'sa-bitwarden': { n: 'Bitwarden', d: '为每个网站保存不同密码并自动填写的密码管理器。', pro: '核心功能完全免费且无广告，开源并公开安全审查。', con: '忘记主密码后很难恢复，高级功能是价格较低的付费订阅。' },
+    'sa-adobe-scan': { n: 'Adobe Scan', d: '拍下纸张或黑板，识别文字（OCR）并存成 PDF 的扫描应用。', pro: '拍完自动校正并识别文字，整理考试资料很方便。', con: '文字识别、多页保存等部分功能需要付费订阅，并且要登录账号。' },
+    'sa-notion': { n: 'Notion', d: '把笔记、待办和表格合在一页的全面笔记应用。', pro: '讲义笔记、错题和计划能整理在一页，还能跨设备同步。', con: '团队功能和 AI 等属于付费订阅，功能多，起初容易迷路。' },
+    'sa-obsidian': { n: 'Obsidian', d: '把笔记以 Markdown 文件存在设备里的知识管理应用。', pro: '个人使用免费且无广告，笔记以文件形式归你所有，离线也能用。', con: '跨设备同步需要付费（Sync），插件设置对新手可能有些难。' },
+    'sa-goodnotes': { n: 'Goodnotes', d: '在 iPad 和平板上手写笔记、给 PDF 做批注的笔记应用。', pro: '手写和 PDF 批注很自然，适合以手写为主的学习。', con: '免费版对笔记本数量等有限制，大部分功能需要订阅（或购买）。' },
+    'sa-forest': { n: 'Forest', d: '专注期间种下一棵树的专注计时器，离开应用树就会枯萎。', pro: '看得见的奖励让你学习时更容易放下手机。', con: '可免费下载但需要付费 Pro，而且不会强制锁定应用。' },
+    'sa-ypt': { n: 'YPT（Yeolpumta）', d: '记录学习时间，一起看学习小组和排名的韩国学习计时应用。', pro: '学习时间自动记录，学习小组能让大家一起坚持下去。', con: '部分功能需要通行券，比较学习时长可能让人疲惫，请按自己的节奏来。' },
+    'sa-ibispaint': { n: 'ibis Paint X', d: '在手机、平板上画动漫风插画的免费绘画应用。', pro: '免费功能多，画笔、图层、延时录像都有，足够开始画画。', con: '免费版有广告，高级功能和去广告需要付费方案。' },
+    'sa-procreate': { n: 'Procreate', d: '在 iPad 上使用的经典付费绘画应用，一次购买可一直使用。', pro: '一次购买，无广告、无订阅，就能用画笔、图层和动画功能。', con: '仅限 iPad 的付费应用（一次性购买），只有 iPhone 的话无法使用。' }
   },
   note: 'PickFit 是把六个需求轴与各程序强项对照后排名的参考工具。推荐不是标准答案，最终选择与责任在你自己。输入、结果和候选只保存在这个浏览器中，不会发送到服务器'
 };
@@ -2175,6 +2904,186 @@ var ENGINE = (function () {
     }).join(' · ');
   }
 
+  /* ============================================================
+     📱 스토어 인기 앱 추천 모드 — 필터 · 점수 · 맞춤 이유
+     ============================================================ */
+  var STORE_PURPOSE = { 0: ['study', 'language'], 1: ['budget'], 2: ['productivity', 'schedule', 'notes'], 3: ['drawing', 'photo'], 4: ['schedule', 'productivity', 'focus'] };
+
+  function storeText(app, lang) {
+    var L = I18N[lang] || I18N.ko;
+    return (L.sapps && L.sapps[app.id]) || {};
+  }
+
+  function storeFilter(list, opts, lang) {
+    opts = opts || {};
+    var q = norm(opts.q || '');
+    return list.filter(function (a) {
+      if (opts.device === 'ios' && a.device === 'android') return false;
+      if (opts.device === 'android' && a.device === 'ios') return false;
+      if (opts.pay === 'free' && a.cost !== 'free') return false;
+      if (opts.pay === 'adlite' && !(a.ads === 'none' || a.ads === 'low')) return false;
+      if (opts.pay === 'iap' && !(a.cost === 'iap' || a.cost === 'paid')) return false;
+      if (opts.cat && opts.cat !== 'all' && a.cat !== opts.cat) return false;
+      if (q.length > 0) {
+        var tx = storeText(a, lang || 'ko');
+        var hay = norm([a.id, a.kw, (a.tags || []).join(' '), tx.n || '', tx.d || '', tx.pro || '', tx.con || ''].join(' '));
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function kwMatch(app, prof) {
+    var t = norm(prof.rawText || '');
+    if (t.length < 2) return null;
+    var list = String(app.kw || '').split(',');
+    var n = 0, first = '';
+    for (var i = 0; i < list.length; i++) {
+      var k = norm(list[i]);
+      if (k.length >= 2 && t.indexOf(k) >= 0) { n++; if (!first) first = String(list[i]).trim(); }
+    }
+    return n ? { word: first, n: n } : null;
+  }
+
+  function storeScore(app, prof, w) {
+    var dot = 0, close = 0;
+    AXK.forEach(function (k) {
+      dot += w[k] * (app.ax[k] / 100);
+      close += w[k] * (1 - Math.abs(prof.ax[k] - app.ax[k]) / 100);
+    });
+    var s = (dot * 0.7 + close * 0.3) * 100;
+    var km = kwMatch(app, prof);
+    if (km) s += Math.min(20, 13 + (km.n - 1) * 2);
+    if (prof.purpose != null) {
+      var pc = STORE_PURPOSE[+prof.purpose] || [];
+      if (pc.indexOf(app.cat) >= 0) s += 6;
+    }
+    if (prof.tags.length) {
+      var ov = 0;
+      app.tags.forEach(function (t) { if (prof.tags.indexOf(t) >= 0) ov++; });
+      if (ov) s += Math.min(6, ov * 3);
+    }
+    if (prof.minutes != null && prof.minutes <= 10 && app.ax.time < 60) s -= 5;
+    if (prof.ax.privacy >= 85 && app.ax.privacy < 40) s -= 6;
+    if (app.ax.fun >= 85 && prof.ax.fun < 45) s -= 8;
+    return Math.round(clamp(s, 30, 98));
+  }
+
+  function payReason(app) {
+    if (app.cost === 'paid') return 'paidOnce';
+    if (app.cost === 'free') return app.ads === 'low' ? 'freeLow' : 'freeClean';
+    return app.ads === 'low' ? 'iapWithAds' : 'iapNoAds';
+  }
+
+  function storeReasons(app, prof, used) {
+    var order = needOrder(prof.ax);
+    var out = [];
+    var cand = order.filter(function (k) { return app.ax[k] >= 60 && !used[k]; });
+    var pick = cand[0] || null;
+    if (pick && prof.ax[pick] >= 62) {
+      out.push({ k: 'lead', v: { axis: pick, v: prof.ax[pick], p: app.ax[pick], rank: order.indexOf(pick) + 1, why: pick } });
+    } else {
+      pick = AXK.filter(function (k) { return !used[k]; }).sort(function (a, b) { return app.ax[b] - app.ax[a]; })[0];
+      out.push({ k: 'strength', v: { axis: pick, p: app.ax[pick] } });
+    }
+    var km = kwMatch(app, prof);
+    if (km) out.push({ k: 'kw', v: { kw: km.word } });
+    else out.push({ k: payReason(app), v: {} });
+    var cand2 = order.filter(function (k) { return k !== pick && app.ax[k] >= 60 && !used[k] && prof.ax[k] >= 58; });
+    if (cand2.length) {
+      out.push({ k: 'lead2', v: { rank: order.indexOf(cand2[0]) + 1, axis: cand2[0], v: prof.ax[cand2[0]] } });
+    } else {
+      var bt = null;
+      for (var i = 0; i < prof.tags.length; i++) { if (app.tags.indexOf(prof.tags[i]) >= 0) { bt = prof.tags[i]; break; } }
+      if (bt) out.push({ k: 'tag', v: { tag: bt } });
+    }
+    if (out.length < 2) {
+      var k2 = AXK.slice().filter(function (k) { return k !== pick; }).sort(function (a, b) { return app.ax[b] - app.ax[a]; })[0];
+      out.push({ k: 'strength2', v: { axis: k2, p: app.ax[k2] } });
+    }
+    var trade = null;
+    for (var j = 0; j < 3; j++) {
+      var kx = order[j];
+      if (app.ax[kx] < 50 && prof.ax[kx] >= 50) { trade = { axis: kx, v: app.ax[kx] }; break; }
+    }
+    return { list: out.slice(0, 3), trade: trade, leadAxis: pick };
+  }
+
+  function storeRank(prof, opts, pool, lang) {
+    opts = opts || {};
+    pool = pool || STORE_APPS;
+    lang = lang || 'ko';
+    var w = weights(prof.ax);
+    var list = storeFilter(pool, opts, lang);
+    var scored = list.map(function (a, i) {
+      return { p: a, score: storeScore(a, prof, w), idx: i };
+    });
+    scored.sort(function (a, b) { return b.score - a.score || a.idx - b.idx; });
+    var used = {};
+    var out = scored.map(function (s, i) {
+      var rr = storeReasons(s.p, prof, used);
+      if (i < 3 && rr.leadAxis) used[rr.leadAxis] = 1;
+      return { p: s.p, score: s.score, reasons: rr.list, vs: null, trade: rr.trade, idx: i };
+    });
+    out.forEach(function (o, i) { o.vs = vsLine(o.p, o.score, out[i + 1], w, prof); });
+    return { all: out, top: out.slice(0, 3), next: out.slice(3, 8), w: w, count: list.length, filtered: list };
+  }
+
+  /* ============================================================
+     음성 · 명령 파서 — "스토어 앱 모드", "웹 도구 모드", "검색 수면", "설정 열기", "초기화"
+     · 4개국어 명령을 받아 의도(intent)와 검색어(arg)로 나눈다. 서버 없음.
+     ============================================================ */
+  function nfkc(s) { try { return String(s == null ? '' : s).normalize('NFKC'); } catch (e) { return String(s == null ? '' : s); } }
+  function compact(s) { return nfkc(s).toLowerCase().replace(/[\s\u00a0]+/g, '').replace(/[.,!?~'"“”‘’·…。、「」『』【】]/g, ''); }
+
+  var VOICE_SEARCH = [
+    /^(?:검색|찾아|찾아줘|검색해줘|검색해|찾기)\s*[:：]?\s*(.+)$/i,
+    /^(.+?)\s*(?:검색해줘|검색해|검색|찾아줘|찾아)$/i,
+    /^(?:search(?:\s+for)?|find)\s+(.+)$/i,
+    /^(?:検索|さがす|探す)\s*[:：]?\s*(.+)$/i,
+    /^(?:搜索|查找)\s*[:：]?\s*(.+)$/i,
+    /^(.+?)(?:を検索|を探す)$/i,
+    /^(.+?)(?:搜索|查找)$/i
+  ];
+  var VOICE_INTENTS = [
+    ['settings', ['설정', '세팅', 'settings', 'setting', '設定', '设置']],
+    ['reset', ['초기화', '리셋', 'reset', 'リセット', '重置']],
+    ['store', ['스토어', '앱 추천', '앱 모드', 'store', 'app store', 'ストア', '商店', '应用商店']],
+    ['web', ['웹 도구', '웹 프로그램', '웹툴', '웹 모드', 'web tool', 'web mode', 'program mode', 'ウェブ', '网页工具', '网页']],
+    ['result', ['결과', 'result', '結果', '结果']],
+    ['catalog', ['목록', '카탈로그', 'catalog', 'list', '一覧', '列表']],
+    ['saved', ['보관', '보관함', 'saved', '保存', '收藏']],
+    ['start', ['진단', '시작', 'start', 'check', 'diagnos', '診断', '開始', '开始']],
+    ['run', ['추천 받기', '추천', '분석', 'recommend', 'analyze', 'analyse', 'おすすめ', 'お勧め', '推荐', '分析']]
+  ];
+
+  function parseVoice(raw, lang) {
+    var s = nfkc(raw).replace(/\s+/g, ' ').trim();
+    var res = { ok: false, intent: 'unknown', arg: '', raw: s, lang: lang || 'ko' };
+    if (!s) return res;
+    for (var i = 0; i < VOICE_SEARCH.length; i++) {
+      var m = VOICE_SEARCH[i].exec(s);
+      if (m && m[1] && m[1].trim()) {
+        var arg = m[1].trim().replace(/^["'“”‘’「」]+|["'“”‘’「」]+$/g, '').trim();
+        if (!arg) continue;
+        res.ok = true; res.intent = 'search'; res.arg = arg.slice(0, 60);
+        return res;
+      }
+    }
+    var c = compact(s);
+    for (var j = 0; j < VOICE_INTENTS.length; j++) {
+      var arr = VOICE_INTENTS[j][1];
+      for (var a = 0; a < arr.length; a++) {
+        var ac = compact(arr[a]);
+        if (ac && c.indexOf(ac) >= 0) {
+          res.ok = true; res.intent = VOICE_INTENTS[j][0];
+          return res;
+        }
+      }
+    }
+    return res;
+  }
+
   function summary(lang, prof, res) {
     var L = I18N[lang] || I18N.ko;
     var lines = [];
@@ -2192,7 +3101,25 @@ var ENGINE = (function () {
     return lines.join('\n');
   }
 
-  return { analyze: analyze, rank: rank, fingerprint: fingerprint, summary: summary, AXK: AXK, CODE: CODE };
+  function summaryStore(lang, prof, res) {
+    var L = I18N[lang] || I18N.ko;
+    var lines = [];
+    lines.push('[' + L.store.kicker + '] ' + L.app);
+    lines.push(L.store.h2);
+    lines.push(L.prof.code + ': ' + fingerprint(prof.ax));
+    res.top.forEach(function (t, i) {
+      var tx = storeText(t.p, lang);
+      lines.push((i + 1) + '. ' + (tx.n || t.p.id) + ' — ' + t.score + '% ' + L.top.match + ' · ' + L.store.costTag[t.p.cost] + ' · ' + L.store.adsTag[t.p.ads]);
+    });
+    var t1 = res.top[0];
+    if (t1) { var c1 = storeText(t1.p, lang); if (c1.con) lines.push(L.store.cons + ': ' + c1.con); }
+    lines.push('— ' + L.store.asof);
+    return lines.join('\n');
+  }
+
+  return { analyze: analyze, rank: rank, fingerprint: fingerprint, summary: summary, summaryStore: summaryStore,
+    storeRank: storeRank, storeFilter: storeFilter, parseVoice: parseVoice, STORE_PURPOSE: STORE_PURPOSE,
+    AXK: AXK, CODE: CODE };
 })();
 
 /* ============================================================
@@ -2202,7 +3129,9 @@ var ENGINE = (function () {
 (function () {
   'use strict';
   var D = document, W = window;
-  var LS = { ui: 'cpf.ui.v1', last: 'cpf.last.v1', fav: 'cpf.fav.v1', hist: 'cpf.hist.v1', own: 'cpf.own.v1', pick: 'cpf.pick.v1' };
+  var IS_MINI = !!W.__PF_MINI;
+  var LS = { ui: 'cpf.ui.v1', last: 'cpf.last.v1', fav: 'cpf.fav.v1', hist: 'cpf.hist.v1', own: 'cpf.own.v1', pick: 'cpf.pick.v1', st: 'cpf.st.v1' };
+  var TABS = ['start', 'result', 'catalog', 'saved', 'store'];
   var MIN = { ko: '분', en: ' min', ja: '分', zh: '分' };
   var QS = [['purpose', 'q1', 'q1o'], ['device', 'q2', 'q2o'], ['time', 'q3', 'q3o'], ['level', 'q4', 'q4o'], ['sense', 'q5', 'q5o']];
   var MAX_HIST = 30, MAX_OWN = 100;
@@ -2221,8 +3150,11 @@ var ENGINE = (function () {
     text: '', ans: { purpose: null, device: null, time: null, level: null, sense: null },
     prof: null, res: null, overlay: false,
     search: '', cat: 'all',
-    fav: [], hist: [], own: [], ownPool: false
+    fav: [], hist: [], own: [], ownPool: false,
+    stDevice: 'both', stPay: 'all', stCat: 'all', stSearch: '',
+    stProf: null, stRes: null, listening: false
   };
+  var voice = { supported: false, SR: null, rec: null };
 
   function L() { return I18N[state.lang] || I18N.ko; }
   function tr(path) {
@@ -2239,10 +3171,16 @@ var ENGINE = (function () {
   function findP(id) {
     for (var i = 0; i < CATALOG.length; i++) if (CATALOG[i].id === id) return CATALOG[i];
     for (var j = 0; j < state.own.length; j++) if (state.own[j].id === id) return state.own[j];
+    for (var k = 0; k < STORE_APPS.length; k++) if (STORE_APPS[k].id === id) return STORE_APPS[k];
     return null;
+  }
+  function storeTextOf(p) {
+    var o = L().sapps && L().sapps[p.id];
+    return o || { n: p.id, d: '', pro: '', con: '' };
   }
   function progText(p) {
     if (!p) return { n: '', d: '', c: '' };
+    if (p.st) { var stx = storeTextOf(p); return { n: stx.n, d: stx.d, c: stx.con, pro: stx.pro }; }
     if (p.own) return { n: p.name || '', d: p.desc || '', c: p.caution || '' };
     var o = L().prog && L().prog[p.id];
     return o || { n: p.id, d: '', c: '' };
@@ -2256,6 +3194,7 @@ var ENGINE = (function () {
     D.title = L().app + ' · ' + L().sub;
     $('catSearch').setAttribute('aria-label', tr('catalog.search'));
     $('needInput').setAttribute('aria-label', tr('start.ph'));
+    updateVoiceUI();
   }
 
   /* ───────── 진단 화면 ───────── */
@@ -2480,6 +3419,7 @@ var ENGINE = (function () {
   /* ───────── 프로그램 한 줄 ───────── */
   function programRow(p, o) {
     o = o || {};
+    if (p.st) return storeRow(p, o);
     var pt = progText(p), fav = state.fav.indexOf(p.id) >= 0;
     var spark = ENGINE.AXK.map(function (k) {
       return '<i style="height:' + Math.max(2, Math.round((p.ax[k] || 0) / 100 * 13)) + 'px"></i>';
@@ -2494,6 +3434,287 @@ var ENGINE = (function () {
       + (o.own ? '<button type="button" class="star" data-ownedit="' + esc(p.id) + '" aria-label="' + esc(L().catalog.edit) + '">✎</button>'
         + '<button type="button" class="star" data-owndel="' + esc(p.id) + '" aria-label="' + esc(L().catalog.del) + '">✕</button>' : '')
       + '</div></div>';
+  }
+
+  /* ───────── 📱 스토어 인기 앱 추천 모드 ───────── */
+  function storeOpts() { return { device: state.stDevice, pay: state.stPay, cat: state.stCat, q: state.stSearch.trim() }; }
+  function storeBadgesHTML(p) {
+    var out = '<div class="stbadges">';
+    out += '<span class="badge' + (p.cost === 'free' ? ' free' : '') + '">' + esc(tr('store.costTag.' + p.cost)) + '</span>';
+    out += '<span class="badge' + (p.ads === 'low' ? ' warn' : '') + '">' + esc(tr('store.adsTag.' + p.ads)) + '</span>';
+    if (p.device === 'ios') out += '<span class="badge">' + esc(tr('store.iosOnly')) + '</span>';
+    if (p.device === 'android') out += '<span class="badge">' + esc(tr('store.androidOnly')) + '</span>';
+    return out + '</div>';
+  }
+  function storeLinksHTML(p) {
+    var out = '';
+    if (p.ios) out += '<a class="sbtn" href="' + esc(p.ios) + '" target="_blank" rel="noopener noreferrer">' + esc(tr('store.openIos')) + ' ↗</a>';
+    if (p.android) out += '<a class="sbtn" href="' + esc(p.android) + '" target="_blank" rel="noopener noreferrer">' + esc(tr('store.openAndroid')) + ' ↗</a>';
+    return out;
+  }
+  function storeReasonText(r) {
+    switch (r.k) {
+      case 'lead': return fmt(tr('reason.lead'), { axis: tr('ax.' + r.v.axis), v: r.v.v, p: r.v.p, rank: r.v.rank, why: tr('axWhy.' + r.v.axis) });
+      case 'lead2': return fmt(tr('reason.lead2'), { rank: r.v.rank, axis: tr('ax.' + r.v.axis), v: r.v.v });
+      case 'kw': return fmt(tr('reason.kw'), { kw: r.v.kw });
+      case 'strength': return fmt(tr('reason.strength'), { axis: tr('ax.' + r.v.axis), p: r.v.p });
+      case 'strength2': return fmt(tr('reason.strength2'), { axis: tr('ax.' + r.v.axis), p: r.v.p });
+      case 'tag': return fmt(tr('reason.tag'), { tag: tr('tag.' + r.v.tag) });
+      case 'freeClean': return tr('reason.freeClean');
+      case 'freeLow': return tr('reason.freeLow');
+      case 'paidOnce': return tr('reason.paidOnce');
+      case 'iapNoAds': return tr('reason.iapNoAds');
+      case 'iapWithAds': return tr('reason.iapWithAds');
+      default: return '';
+    }
+  }
+  function storeRow(p, o) {
+    o = o || {};
+    var tx = storeTextOf(p), fav = state.fav.indexOf(p.id) >= 0;
+    var spark = ENGINE.AXK.map(function (k) {
+      return '<i style="height:' + Math.max(2, Math.round((p.ax[k] || 0) / 100 * 13)) + 'px"></i>';
+    }).join('');
+    return '<div class="prow">'
+      + '<div class="prow-main" data-open="' + esc(p.id) + '" role="button" tabindex="0">'
+      + '<div class="prow-h"><h4>' + esc(tx.n) + '</h4><span class="ptag">' + esc(tr('scat.' + p.cat)) + '</span></div>'
+      + '<p>' + esc(tx.d) + '</p>'
+      + '<div class="strow-badges"><span class="badge' + (p.cost === 'free' ? ' free' : '') + '">' + esc(tr('store.costTag.' + p.cost)) + '</span><span class="badge' + (p.ads === 'low' ? ' warn' : '') + '">' + esc(tr('store.adsTag.' + p.ads)) + '</span></div>'
+      + '<div class="spark" aria-hidden="true">' + spark + '</div></div>'
+      + '<div class="prow-acts">' + (o.score != null ? '<span class="pct">' + o.score + '%</span>' : '')
+      + '<button type="button" class="star' + (fav ? ' is-on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + esc(L().store.save) + '">' + (fav ? '★' : '☆') + '</button>'
+      + '</div></div>';
+  }
+  function storeCard(item, rank) {
+    var p = item.p, tx = storeTextOf(p), fav = state.fav.indexOf(p.id) >= 0;
+    var reasons = item.reasons.map(function (r, j) {
+      return '<li><i>' + pad2(j + 1) + '</i><span>' + esc(storeReasonText(r)) + '</span></li>';
+    }).join('');
+    var vs = '';
+    if (item.vs) {
+      var other = findP(item.vs.other);
+      var on = other ? storeTextOf(other).n : '';
+      vs = '<p class="versus">↗ ' + esc(item.vs.score != null
+        ? fmt(tr('reason.vsScore'), { other: on, d: item.vs.score })
+        : fmt(tr('reason.vs'), { other: on, axis: tr('axS.' + item.vs.axis), d: item.vs.d })) + '</p>';
+    }
+    var trade = item.trade ? '<p class="trade">' + esc(fmt(tr('reason.trade'), { axis: tr('axS.' + item.trade.axis), v: item.trade.v })) + '</p>' : '';
+    var acts = '<div class="st-links">'
+      + '<button type="button" class="sbtn star' + (fav ? ' is-on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + esc(L().store.save) + '">' + (fav ? '★' : '☆') + '</button>'
+      + '<button type="button" class="sbtn" data-copy="' + esc(p.id) + '">' + esc(L().store.copy) + '</button>'
+      + '<button type="button" class="sbtn" data-open="' + esc(p.id) + '">' + esc(L().store.detail) + '</button>'
+      + storeLinksHTML(p) + '</div>';
+    return '<article class="pick pick-store' + (rank === 1 ? ' is-first' : '') + '">'
+      + '<div class="pick-no" aria-hidden="true">' + pad2(rank) + '</div>'
+      + '<div class="pick-main">'
+      + '<div class="pick-top"><h3 class="pick-name">' + esc(tx.n) + '</h3>' + matchBadge(item.score) + '</div>'
+      + storeBadgesHTML(p)
+      + '<p class="verdict">' + esc(tx.d) + '</p>'
+      + '<p class="why-lbl">' + esc(tr(rank === 1 ? 'store.why1' : 'store.whyN')) + '</p>'
+      + '<ol class="rea">' + reasons + '</ol>'
+      + vs + trade
+      + '<div class="proscons"><p class="pc pro"><b>' + esc(tr('store.pro')) + '</b><span>' + esc(tx.pro) + '</span></p>'
+      + '<p class="pc con"><b>' + esc(tr('store.con')) + '</b><span>' + esc(tx.con) + '</span></p></div>'
+      + acts
+      + '</div></article>';
+  }
+  function buildStoreChips() {
+    var Lg = L();
+    var devItems = [['both', Lg.store.dev.both], ['ios', Lg.store.dev.ios], ['android', Lg.store.dev.android]];
+    $('stDevice').innerHTML = devItems.map(function (it) {
+      return '<button type="button" class="chip' + (state.stDevice === it[0] ? ' is-on' : '') + '" data-stdev="' + it[0] + '" aria-pressed="' + (state.stDevice === it[0] ? 'true' : 'false') + '">' + esc(it[1]) + '</button>';
+    }).join('');
+    var payItems = [['all', Lg.store.pay.all], ['free', Lg.store.pay.free], ['adlite', Lg.store.pay.adlite], ['iap', Lg.store.pay.iap]];
+    $('stPay').innerHTML = payItems.map(function (it) {
+      return '<button type="button" class="chip' + (state.stPay === it[0] ? ' is-on' : '') + '" data-stpay="' + it[0] + '" aria-pressed="' + (state.stPay === it[0] ? 'true' : 'false') + '">' + esc(it[1]) + '</button>';
+    }).join('');
+    $('stPayHint').textContent = state.stPay === 'all' ? '' : (Lg.store.payHint[state.stPay] || '');
+    var catItems = [['all', Lg.store.catAll]].concat(STORE_CATS.map(function (c) { return [c, tr('scat.' + c)]; }));
+    $('stCat').innerHTML = catItems.map(function (it) {
+      return '<button type="button" class="chip' + (state.stCat === it[0] ? ' is-on' : '') + '" data-stcat="' + it[0] + '" aria-pressed="' + (state.stCat === it[0] ? 'true' : 'false') + '">' + esc(it[1]) + '</button>';
+    }).join('');
+  }
+  function renderStoreLink() {
+    var host = $('storeLink');
+    if (!host) return;
+    var Lg = L();
+    if (state.prof && state.prof.ax) {
+      host.innerHTML = '<div class="stlink-in"><span>' + esc(Lg.store.linked.split('{code}')[0].trim()) + ' <span class="stlink-code">' + esc(ENGINE.fingerprint(state.prof.ax)) + '</span></span></div>';
+    } else {
+      host.innerHTML = '<div class="stlink-in"><span>' + esc(Lg.store.notLinked) + '</span><button type="button" class="linkbtn" data-tab="start">' + esc(Lg.store.toStart) + '</button></div>';
+    }
+  }
+  function storeProf() {
+    if (state.prof && state.prof.ax) return state.prof;
+    var ans = { lang: state.lang };
+    Object.keys(state.ans).forEach(function (k) { if (state.ans[k] != null) ans[k] = state.ans[k]; });
+    return ENGINE.analyze(state.text, ans);
+  }
+  function saveStorePrefs() { write(LS.st, { device: state.stDevice, pay: state.stPay, cat: state.stCat }); }
+  function renderStoreView() {
+    var opts = storeOpts(), Lg = L();
+    if (state.stRes && state.stProf) {
+      $('stResWrap').hidden = false;
+      $('stCards').innerHTML = state.stRes.top.length
+        ? state.stRes.top.map(function (x, i) { return storeCard(x, i + 1); }).join('')
+        : '<p class="hint">' + esc(Lg.store.empty) + '</p>';
+      $('stCount').textContent = fmt(Lg.store.listCount, { n: state.stRes.all.length });
+      $('stList').innerHTML = state.stRes.all.length
+        ? state.stRes.all.map(function (x) { return storeRow(x.p, { score: x.score }); }).join('')
+        : '<p class="hint">' + esc(Lg.store.empty) + '</p>';
+    } else {
+      $('stResWrap').hidden = true;
+      $('stCards').innerHTML = '';
+      var list = ENGINE.storeFilter(STORE_APPS, opts, state.lang);
+      $('stCount').textContent = fmt(Lg.store.listCount, { n: list.length });
+      $('stList').innerHTML = list.length ? list.map(function (a) { return storeRow(a, {}); }).join('')
+        : '<p class="hint">' + esc(Lg.store.empty) + '</p>';
+    }
+    saveStorePrefs();
+  }
+  function renderStore() {
+    buildStoreChips();
+    renderStoreLink();
+    if (state.stProf) state.stRes = ENGINE.storeRank(state.stProf, storeOpts(), STORE_APPS, state.lang);
+    renderStoreView();
+  }
+  function storeRecommend() {
+    state.stProf = storeProf();
+    state.stRes = ENGINE.storeRank(state.stProf, storeOpts(), STORE_APPS, state.lang);
+    renderStoreLink();
+    renderStoreView();
+    toast(state.stRes.top.length ? L().voice.toastRun : L().voice.toastRunEmpty);
+  }
+  function openStoreDetail(p) {
+    sheetId = p.id;
+    var tx = storeTextOf(p), fav = state.fav.indexOf(p.id) >= 0;
+    $('sheetBody').innerHTML =
+      '<p class="sd-k">' + esc(tr('scat.' + p.cat)) + '</p>'
+      + '<h3 class="sd-h" id="sheetTitle">' + esc(tx.n) + '</h3>'
+      + '<p class="sd-d">' + esc(tx.d) + '</p>'
+      + storeBadgesHTML(p)
+      + '<div class="proscons"><p class="pc pro"><b>' + esc(tr('store.pro')) + '</b><span>' + esc(tx.pro) + '</span></p>'
+      + '<p class="pc con"><b>' + esc(tr('store.con')) + '</b><span>' + esc(tx.con) + '</span></p></div>'
+      + '<div class="axbars">' + axBarsHTML(p.ax) + '</div>'
+      + '<div class="sd-sec sd-acts">'
+      + '<button type="button" class="btn-ghost sm" data-fav="' + esc(p.id) + '">' + (fav ? '★ ' + esc(L().detail.favDel) : '☆ ' + esc(L().detail.favAdd)) + '</button>'
+      + storeLinksHTML(p)
+      + '</div>';
+    $('sheet').hidden = false;
+  }
+
+  /* ───────── 음성 · 명령 실행 ───────── */
+  function openSettings() {
+    if (W.PU && typeof W.PU.open === 'function') { try { W.PU.open(); return; } catch (e) {} }
+    var bar = D.querySelector('#puBar .pu-main'); if (bar) bar.click();
+  }
+  function buildVoiceChips() {
+    var host = $('cmdChips');
+    if (!host) return;
+    var arr = L().voice.examples || [];
+    host.innerHTML = arr.map(function (c) {
+      return '<button type="button" class="chip" data-cmd="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+  }
+  function updateVoiceUI() {
+    var b = $('btnMic');
+    if (!b) return;
+    var Lg = L();
+    b.classList.toggle('is-on', !!state.listening);
+    b.classList.toggle('is-fallback', !voice.supported);
+    b.setAttribute('aria-pressed', state.listening ? 'true' : 'false');
+    b.setAttribute('aria-label', state.listening ? Lg.voice.micStop : (voice.supported ? Lg.voice.mic : Lg.voice.micFallback));
+    $('voiceEnv').textContent = voice.supported ? Lg.voice.envWeb : Lg.voice.envFallback;
+    buildVoiceChips();
+  }
+  function stopVoice() {
+    state.listening = false;
+    if (voice.rec) {
+      try { voice.rec.onend = null; voice.rec.onerror = null; voice.rec.onresult = null; voice.rec.stop(); } catch (e) {}
+      voice.rec = null;
+    }
+    updateVoiceUI();
+  }
+  function startVoice() {
+    var Ctor = voice.SR;
+    if (!Ctor) { try { $('cmdIn').focus(); } catch (e) {} return; }
+    try {
+      var rec = new Ctor();
+      rec.lang = ({ ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' })[state.lang] || 'ko-KR';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      rec.continuous = false;
+      rec.onresult = function (ev) {
+        var txt = '';
+        try { txt = (ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript) || ''; } catch (e) {}
+        stopVoice();
+        if (txt) runVoiceCommand(txt, true);
+      };
+      rec.onerror = function (ev) {
+        var code = ev && ev.error;
+        stopVoice();
+        if (code === 'not-allowed' || code === 'service-not-allowed') toast(L().voice.errNotAllowed);
+        else if (code === 'no-speech') toast(L().voice.errNoSpeech);
+        else if (code !== 'aborted') toast(L().voice.errFailed);
+      };
+      rec.onend = function () { if (state.listening) stopVoice(); };
+      voice.rec = rec;
+      state.listening = true;
+      updateVoiceUI();
+      rec.start();
+    } catch (e) {
+      stopVoice();
+      toast(L().voice.errFailed);
+    }
+  }
+  function onMic() {
+    if (!voice.supported) {
+      toast(L().voice.micFallback);
+      try { $('cmdIn').focus(); } catch (e) {}
+      return;
+    }
+    if (state.listening) stopVoice(); else startVoice();
+  }
+  function runVoiceCommand(raw, fromMic) {
+    var text = String(raw == null ? '' : raw).trim();
+    if (!text) return;
+    var res = ENGINE.parseVoice(text, state.lang);
+    var Lg = L();
+    if (!res.ok) { toast(fmt(Lg.voice.unknown, { text: text })); return; }
+    var heard = $('voiceHeard');
+    if (heard) { heard.hidden = false; heard.textContent = fmt(fromMic ? Lg.voice.heard : Lg.voice.typed, { text: text }); }
+    var word, cnt;
+    switch (res.intent) {
+      case 'search':
+        word = res.arg;
+        if (state.tab === 'store') {
+          state.stSearch = word; $('stSearch').value = word;
+          if (state.stProf) state.stRes = ENGINE.storeRank(state.stProf, storeOpts(), STORE_APPS, state.lang);
+          renderStoreView();
+          cnt = state.stRes ? state.stRes.all.length : ENGINE.storeFilter(STORE_APPS, storeOpts(), state.lang).length;
+        } else {
+          state.search = word; $('catSearch').value = word; go('catalog');
+          cnt = allPool().filter(function (p) {
+            if (state.cat === 'mine' && !p.mine) return false;
+            if (state.cat !== 'all' && state.cat !== 'mine' && p.cat !== state.cat) return false;
+            return matches(p, word.toLowerCase());
+          }).length;
+        }
+        toast(cnt ? fmt(Lg.voice.toastSearch, { word: word, n: cnt }) : fmt(Lg.voice.toastSearchNone, { word: word }));
+        break;
+      case 'store': go('store'); toast(Lg.voice.toastStore); break;
+      case 'web': go('start'); toast(Lg.voice.toastWeb); break;
+      case 'start': go('start'); toast(Lg.voice.toastStart); break;
+      case 'result': go('result'); toast(Lg.voice.toastResult); break;
+      case 'catalog': go('catalog'); toast(Lg.voice.toastCatalog); break;
+      case 'saved': go('saved'); toast(Lg.voice.toastSaved); break;
+      case 'settings': openSettings(); toast(Lg.voice.toastSettings); break;
+      case 'reset': resetAll(); toast(Lg.voice.toastReset); break;
+      case 'run':
+        if (state.tab === 'store') storeRecommend();
+        else if (state.tab === 'result' && state.prof) { state.ownPool = false; analyze(false); toast(Lg.voice.toastRun); }
+        else { state.ownPool = false; analyze(); }
+        break;
+    }
   }
 
   /* ───────── 목록 ───────── */
@@ -2604,6 +3825,7 @@ var ENGINE = (function () {
     write(LS.fav, state.fav);
     if (state.tab === 'saved') renderSaved();
     if (state.tab === 'catalog') renderCatalog();
+    if (state.tab === 'store') renderStoreView();
     if (state.tab === 'result' && state.res) {
       $('topCards').innerHTML = state.res.top.map(function (x, k) { return pickCard(x, k + 1); }).join('');
       $('nextList').innerHTML = state.res.next.map(function (x) { return programRow(x.p, { score: x.score }); }).join('');
@@ -2617,6 +3839,7 @@ var ENGINE = (function () {
   function openDetail(id) {
     var p = findP(id);
     if (!p) return;
+    if (p.st) { openStoreDetail(p); return; }
     sheetId = id;
     var pt = progText(p), fav = state.fav.indexOf(p.id) >= 0;
     var tags = (p.tags || []).map(function (t) { return '<span class="chip">' + esc(L().tag[t] ? tr('tag.' + t) : t) + '</span>'; }).join('');
@@ -2820,11 +4043,16 @@ var ENGINE = (function () {
   }
   function resetAll() {
     ask(L().saved.resetT, L().saved.resetB, L().saved.resetY, function () {
-      [LS.last, LS.fav, LS.hist, LS.own, LS.pick].forEach(drop);
+      stopVoice();
+      [LS.last, LS.fav, LS.hist, LS.own, LS.pick, LS.st].forEach(drop);
       state.fav = []; state.hist = []; state.own = []; state.prof = null; state.res = null; state.text = ''; state.ownPool = false;
+      state.stDevice = 'both'; state.stPay = 'all'; state.stCat = 'all'; state.stSearch = ''; state.stProf = null; state.stRes = null;
+      state.search = ''; state.cat = 'all';
       state.ans = { purpose: null, device: null, time: null, level: null, sense: null };
       $('needInput').value = ''; updateCount();
-      buildOptions(); renderCatalog(); renderSaved(); renderResult();
+      if ($('stSearch')) $('stSearch').value = '';
+      if ($('catSearch')) $('catSearch').value = '';
+      buildOptions(); renderCatalog(); renderSaved(); renderResult(); renderStore();
       toast(L().saved.resetDone);
     });
   }
@@ -2863,8 +4091,9 @@ var ENGINE = (function () {
 
   /* ───────── 탭 ───────── */
   function go(tab) {
+    if (state.listening) stopVoice();
     state.tab = tab; saveUI();
-    ['start', 'result', 'catalog', 'saved'].forEach(function (k) {
+    TABS.forEach(function (k) {
       var sc = $('sc' + cap(k));
       if (sc) sc.hidden = (k !== tab);
     });
@@ -2876,6 +4105,7 @@ var ENGINE = (function () {
     if (tab === 'result') renderResult();
     if (tab === 'catalog') renderCatalog();
     if (tab === 'saved') renderSaved();
+    if (tab === 'store') renderStore();
     try { W.scrollTo(0, 0); } catch (e) {}
   }
 
@@ -2888,12 +4118,14 @@ var ENGINE = (function () {
     saveUI();
     applyStatic(); buildOptions(); buildExChips(); selectBuild();
     renderCatalog(); renderSaved();
+    updateVoiceUI();
+    if (state.tab === 'store') renderStore(); else renderStoreView();
     slidersBuild();
     if (state.res) { analyze(false); } else { renderResult(); }
     if (!$('sheet').hidden && sheetId) openDetail(sheetId);
   }
   function setTheme(th) {
-    state.theme = th === 'dark' ? 'dark' : 'light';
+    state.theme = (th === 'dark' || th === 'sepia') ? th : 'light';
     D.documentElement.setAttribute('data-theme', state.theme);
     saveUI();
   }
@@ -2902,7 +4134,7 @@ var ENGINE = (function () {
     var u = read(LS.ui, null) || {};
     state.lang = I18N[u.lang] ? u.lang : (navigator.language || 'ko').slice(0, 2);
     if (!I18N[state.lang]) state.lang = 'ko';
-    state.theme = u.theme === 'dark' ? 'dark' : (u.theme === 'light' ? 'light' : (W.matchMedia && W.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+    state.theme = u.theme === 'dark' ? 'dark' : (u.theme === 'sepia' ? 'sepia' : (u.theme === 'light' ? 'light' : (W.matchMedia && W.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')));
     D.documentElement.setAttribute('lang', state.lang);
     D.documentElement.setAttribute('data-theme', state.theme);
   }
@@ -2952,11 +4184,15 @@ var ENGINE = (function () {
         return;
       }
       var cc = t.closest('[data-cat]'); if (cc) { state.cat = cc.getAttribute('data-cat'); renderCatalog(); return; }
+      var sd = t.closest('[data-stdev]'); if (sd) { applyStoreFilter('stDevice', sd.getAttribute('data-stdev')); return; }
+      var sp = t.closest('[data-stpay]'); if (sp) { applyStoreFilter('stPay', sp.getAttribute('data-stpay')); return; }
+      var sk = t.closest('[data-stcat]'); if (sk) { applyStoreFilter('stCat', sk.getAttribute('data-stcat')); return; }
+      var cm = t.closest('[data-cmd]'); if (cm) { runVoiceCommand(cm.getAttribute('data-cmd'), false); return; }
     });
 
     $('tabs').addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      var order = ['start', 'result', 'catalog', 'saved'], i = order.indexOf(state.tab);
+      var order = TABS, i = order.indexOf(state.tab);
       i = (i + (e.key === 'ArrowRight' ? 1 : order.length - 1)) % order.length;
       go(order[i]);
     });
@@ -2976,6 +4212,15 @@ var ENGINE = (function () {
     $('saveRunBtn').addEventListener('click', saveRun);
     $('overlayBtn').addEventListener('click', function () { state.overlay = !state.overlay; drawRadar(); });
     $('catSearch').addEventListener('input', function () { state.search = this.value; renderCatalog(); });
+    $('stSearch').addEventListener('input', function () { state.stSearch = this.value; renderStoreView(); });
+    $('stGo').addEventListener('click', storeRecommend);
+    $('btnMic').addEventListener('click', onMic);
+    $('btnCmd').addEventListener('click', function () { runVoiceCommand($('cmdIn').value, false); });
+    $('cmdIn').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      runVoiceCommand(this.value, false);
+    });
 
     $('fAdd').addEventListener('click', submitOwn);
     $('fCancel').addEventListener('click', function () { formReset(); $('ownBox').open = false; });
@@ -3030,12 +4275,26 @@ var ENGINE = (function () {
     });
   }
 
+  function applyStoreFilter(key, val) {
+    state[key] = val;
+    buildStoreChips();
+    if (state.stProf) state.stRes = ENGINE.storeRank(state.stProf, storeOpts(), STORE_APPS, state.lang);
+    renderStoreView();
+  }
+
   function copyProgram(id) {
     var p = findP(id);
     if (!p) return;
     var pt = progText(p);
-    var txt = pt.n + ' — ' + pt.d + '\n' + ENGINE.AXK.map(function (k) { return tr('axS.' + k) + ' ' + Math.round(p.ax[k]); }).join(' · ')
-      + '\n' + (p.day + (MIN[state.lang] || '분'));
+    var txt;
+    if (p.st) {
+      txt = pt.n + ' — ' + pt.d + '\n' + tr('store.costTag.' + p.cost) + ' · ' + tr('store.adsTag.' + p.ads)
+        + '\n' + tr('store.pro') + ': ' + pt.pro + '\n' + tr('store.con') + ': ' + pt.con
+        + '\n' + (p.ios || '') + (p.android ? (p.ios ? '\n' : '') + p.android : '');
+    } else {
+      txt = pt.n + ' — ' + pt.d + '\n' + ENGINE.AXK.map(function (k) { return tr('axS.' + k) + ' ' + Math.round(p.ax[k]); }).join(' · ')
+        + '\n' + (p.day + (MIN[state.lang] || '분'));
+    }
     if (W.PU && W.PU.copy) W.PU.copy(txt, function (ok) { if (ok) toast(L().misc.copyOk); });
     else toast(L().misc.copyFail);
   }
@@ -3046,12 +4305,18 @@ var ENGINE = (function () {
     state.hist = (read(LS.hist, []) || []).filter(function (x) { return x && typeof x === 'object' && x.ax; }).slice(0, MAX_HIST);
     state.own = (read(LS.own, []) || []).filter(function (x) { return x && x.name && x.ax; }).slice(0, MAX_OWN);
     state.own.forEach(function (p) { p.own = 1; if (!p.tags) p.tags = []; });
+    var st = read(LS.st, null) || {};
+    if (st.device === 'ios' || st.device === 'android' || st.device === 'both') state.stDevice = st.device;
+    if (st.pay === 'all' || st.pay === 'free' || st.pay === 'adlite' || st.pay === 'iap') state.stPay = st.pay;
+    if (st.cat === 'all' || STORE_CATS.indexOf(st.cat) >= 0) state.stCat = st.cat;
   }
 
   function boot() {
     try { D.documentElement.setAttribute('data-wide', ''); } catch (e) {}
     loadUI();
     loadData();
+    voice.SR = W.SpeechRecognition || W.webkitSpeechRecognition || null;
+    voice.supported = !IS_MINI && !!voice.SR;
     applyStatic();
     buildOptions();
     buildExChips();
@@ -3080,6 +4345,7 @@ var ENGINE = (function () {
     renderSaved();
     renderCatalog();
     renderResult();
+    renderStore();
     syncPromptLinks();
     go('start');
   }
@@ -3089,6 +4355,12 @@ var ENGINE = (function () {
     setLang: function (l) { setLang(l); },
     getTheme: function () { return state.theme; },
     setTheme: function (th) { setTheme(th); }
+  };
+  W.__pfState = function () {
+    return {
+      lang: state.lang, theme: state.theme, tab: state.tab, voice: voice.supported, isMini: IS_MINI,
+      store: { device: state.stDevice, pay: state.stPay, cat: state.stCat, q: state.stSearch, ranked: !!(state.stRes && state.stProf), count: state.stRes ? state.stRes.all.length : 0 }
+    };
   };
 
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
@@ -3114,7 +4386,7 @@ var ENGINE = (function () {
 </script>
 <!--PU-BODY-->
 <script id="pu-js">
-window.PU_CFG={"app": "cpf", "asOf": "2026-12-17", "hide": [], "note": {"ko": "추천은 니즈 6축과 프로그램의 강점을 견줘 계산한 참고 결과입니다. 무엇을 쓸지에 대한 최종 판단과 책임은 이용자 본인에게 있으며, 내장된 프로그램 설명과 주의점은 기준일(2026-12-17) 시점의 요약입니다. 입력·결과·후보는 이 브라우저에만 저장되고 서버로 전송되지 않습니다.", "en": "The recommendation is a reference result computed by comparing your six needs with each program's strengths. The final choice, and responsibility for it, rest with you; the built-in descriptions and cautions are summaries as of 2026-12-17. Input, results and your candidates are stored only in this browser and never sent to a server.", "ja": "おすすめは6つのニーズ軸と各プログラムの強みを比べて計算した参考結果です。どれを使うかの最終判断と責任は利用者ご自身にあり、内蔵の説明・注意点は基準日（2026-12-17）時点の要約です。入力・結果・候補はこのブラウザにだけ保存され、サーバーには送信されません。", "zh": "推荐是把六个需求轴与各程序的强项对照后算出的参考结果。用哪一个的最终判断与责任在你自己；内置的说明与注意事项是 2026-12-17 时点的摘要。输入、结果和候选只保存在这个浏览器中，不会发送到服务器。"}};
+window.PU_CFG={"app": "cpf", "asOf": "2026-12-19", "sepia": true, "hide": [], "note": {"ko": "추천은 니즈 6축과 프로그램·스토어 앱의 강점을 견줘 계산한 참고 결과입니다. 무엇을 쓸지에 대한 최종 판단과 책임은 이용자 본인에게 있으며, 내장된 설명·주의점과 스토어 앱의 요금·광고 정보는 기준일(2026-12-19) 시점의 요약입니다. 스토어 앱의 실제 요금·평점·기능은 수시로 바뀔 수 있으니 설치 전 스토어에서 확인하세요. 입력·결과·후보는 이 브라우저에만 저장되고 서버로 전송되지 않습니다.", "en": "The recommendation is a reference result computed by comparing your six needs with the strengths of each program and store app. The final choice, and responsibility for it, rest with you; the built-in descriptions, cautions and the price/ad labels of store apps are summaries as of 2026-12-19. Actual store prices, ratings and features can change at any time, so check the store before installing. Input, results and your candidates are stored only in this browser and never sent to a server.", "ja": "おすすめは6つのニーズ軸と各プログラム・ストアアプリの強みを比べて計算した参考結果です。どれを使うかの最終判断と責任は利用者ご自身にあり、内蔵の説明・注意点とストアアプリの料金・広告情報は基準日（2026-12-19）時点の要約です。ストアアプリの実際の料金・評価・機能は随時変わるため、インストール前にストアでご確認ください。入力・結果・候補はこのブラウザにだけ保存され、サーバーには送信されません。", "zh": "推荐是把六个需求轴与各程序、商店应用的强项对照后算出的参考结果。用哪一个的最终判断与责任在你自己；内置说明、注意事项以及商店应用的资费·广告信息是 2026-12-19 时点的摘要。商店应用的实际资费、评分与功能可能随时变化，安装前请在商店确认。输入、结果与候选只保存在这个浏览器中，不会发送到服务器。"}};
 /* ============================================================
    PU — 공통 하단 바 · ⚙️ 화면 설정 (테마 / 글자 크기 / 화면 여백 / 언어)
    · 테마·언어는 각 앱이 이미 쓰던 저장키와 함수를 그대로 위임한다(window.__PU_APP).
