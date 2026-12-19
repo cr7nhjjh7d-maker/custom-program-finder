@@ -3666,6 +3666,18 @@ var ENGINE = (function () {
       toast(L().voice.errFailed);
     }
   }
+  function voiceYesNo(t) {
+    var s = String(t == null ? '' : t).normalize('NFKC').toLowerCase().replace(/[\s.,!?~·:;()<>_\-/\\|"'“”‘’「」]+/g, '');
+    if (!s) return '';
+    var YES = ['확인', '예', '네', '응', '맞아', '좋아', '초기화', '삭제', '진행', 'yes', 'ok', 'confirm', 'sure', 'delete', 'reset', 'はい', '確認', '是', '确认', '确定', '好的'];
+    var NO = ['취소', '아니', '아니야', '아니오', '그만', '안돼', 'no', 'cancel', 'stop', 'キャンセル', 'いいえ', '取消', '不要', '否'];
+    var i;
+    for (i = 0; i < NO.length; i++) if (s === NO[i]) return 'no';
+    for (i = 0; i < YES.length; i++) if (s === YES[i]) return 'yes';
+    for (i = 0; i < NO.length; i++) if (NO[i].length >= 2 && s.indexOf(NO[i]) >= 0) return 'no';
+    for (i = 0; i < YES.length; i++) if (YES[i].length >= 2 && s.indexOf(YES[i]) >= 0) return 'yes';
+    return '';
+  }
   function onMic() {
     if (!voice.supported) {
       toast(L().voice.micFallback);
@@ -3677,8 +3689,17 @@ var ENGINE = (function () {
   function runVoiceCommand(raw, fromMic) {
     var text = String(raw == null ? '' : raw).trim();
     if (!text) return;
-    var res = ENGINE.parseVoice(text, state.lang);
     var Lg = L();
+    /* 2026-12-19: 확인 모달이 열려 있으면 "확인/취소" 음성 응답으로 버튼을 누른다(파괴적 동작 안전 가드) */
+    var mEl = $('modal');
+    if (mEl && !mEl.hidden) {
+      var yn = voiceYesNo(text);
+      if (yn === 'yes') { var yb = mEl.querySelector('.mb-yes, .mb-ok'); if (yb) { yb.click(); return; } }
+      if (yn === 'no') { var nb = mEl.querySelector('.mb-no'); if (nb) { nb.click(); return; } }
+      toast(fmt(Lg.voice.unknown, { text: text }));
+      return;
+    }
+    var res = ENGINE.parseVoice(text, state.lang);
     if (!res.ok) { toast(fmt(Lg.voice.unknown, { text: text })); return; }
     var heard = $('voiceHeard');
     if (heard) { heard.hidden = false; heard.textContent = fmt(fromMic ? Lg.voice.heard : Lg.voice.typed, { text: text }); }
